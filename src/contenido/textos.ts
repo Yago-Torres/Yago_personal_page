@@ -134,8 +134,8 @@ export const SERVICIOS_PLANO = ["tom", "gastos", "invest", "podcasts", "cropstor
 const IMG_CROP = { src: "/img/cropstory.webp", ancho: 1200, alto: 717 };
 const IMG_YTG = { src: "/img/yagotg.webp", ancho: 1200, alto: 667 };
 const IMG_COMIDA = { src: "/img/comida.webp", ancho: 360, alto: 779 };
-const IMG_TOM = { src: "/img/tom.webp", ancho: 750, alto: 779 };
-const IMG_GASTOS = { src: "/img/gastos.webp", ancho: 360, alto: 779 };
+const IMG_TOM = { src: "/img/tom.webp", ancho: 1200, alto: 837 };
+const IMG_GASTOS = { src: "/img/gastos.webp", ancho: 480, alto: 1039 };
 
 export const TEXTOS: Record<Idioma, Textos> = {
   es: {
@@ -273,7 +273,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "Todo: diseño, código y despliegue.",
           con: "FastAPI, SwiftUI, three.js y Tauri.",
           cifra: "208",
-          imagen: { ...IMG_TOM, alt: "Tom en el iPhone: Hoy y Hábitos, con datos inventados" },
+          imagen: { ...IMG_TOM, alt: "Tom: la portada con el archipiélago, Entreno y Salud, con datos inventados" },
           pie: "commits públicos desde el 28 de octubre de 2026. Web, iPhone, Windows y Linux.",
           ver: "Ver el código",
           hitos: [
@@ -293,7 +293,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "Todo: diseño, código y despliegue.",
           con: "FastAPI, con los gastos también por Telegram.",
           cifra: "14",
-          imagen: { ...IMG_GASTOS, alt: "Gastos: resumen del ciclo y gasto por categoría" },
+          imagen: { ...IMG_GASTOS, alt: "Gastos: el ciclo y adónde va lo que entra, con datos inventados" },
           pie: "commits públicos, de octubre a diciembre de 2026.",
           ver: "Ver el código",
           hitos: [
@@ -584,7 +584,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "All of it: design, code and deployment.",
           con: "FastAPI, SwiftUI, three.js and Tauri.",
           cifra: "208",
-          imagen: { ...IMG_TOM, alt: "Tom on the iPhone: Today and Habits, with made-up data" },
+          imagen: { ...IMG_TOM, alt: "Tom: the archipelago home screen, Training and Health, with made-up data" },
           pie: "public commits since 28 October 2026. Web, iPhone, Windows and Linux.",
           ver: "See the code",
           hitos: [
@@ -604,7 +604,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "All of it: design, code and deployment.",
           con: "FastAPI, with expenses also logged through Telegram.",
           cifra: "14",
-          imagen: { ...IMG_GASTOS, alt: "Gastos: cycle summary and spending by category" },
+          imagen: { ...IMG_GASTOS, alt: "Gastos: the cycle and where the money goes, with made-up data" },
           pie: "public commits, October to December 2026.",
           ver: "See the code",
           hitos: [

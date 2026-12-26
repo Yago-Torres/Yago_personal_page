@@ -72,9 +72,12 @@ El acento es para el punto de la petición, la lámina señalada, las cifras y l
 - Al pulsar se abre la ficha: qué es, mi parte, con qué, historia y enlace, la captura (si hay)
   y la cifra enorme. Solo una abierta. Sin JavaScript se ven todas abiertas.
 - En móvil no hay lámina: la lista y la ficha, con el cajetín y la captura dentro.
-- Capturas (`public/img/`, webp): solo las que ya están publicadas en el repo del proyecto
-  (Tom, Gastos, Comida), la demo de CropStory y la propia web. La de Tom lleva datos inventados
-  y lo dice en el `alt`; Yago lo aprobó el 26/12. Nogler y NoScroll no tienen: van sin foto.
+- Capturas (`public/img/`, webp), siempre de la última versión:
+  - Tom y Gastos: el código público de `~/publicar/{todo,gastos}` arrancado en un contenedor
+    aislado (sin acceso a los datos ni a los servicios de la Pi) con datos inventados, a 390 px
+    y escala 2. El `alt` dice que los datos son inventados; Yago lo pidió el 26/12.
+  - Comida: la del repo público, que es su última versión (se retiró el 16/11).
+  - CropStory, la demo; yagotg.dev, su propia portada. Nogler y NoScroll van sin foto.
 
 ## Voz
 Castellano (e inglés en `/en`), primera persona, frases cortas y sin humo. Sin emoji ni signos
