@@ -18,10 +18,9 @@ export interface Hito {
 
 export interface Proyecto {
   nombre: string;
-  /** Frecuencia de la cuerda al aire, en Hz (afinación estándar, de la sexta a la primera). */
-  hz: number;
-  /** Grosor del trazo de la cuerda, en px. */
-  grosor: number;
+  /** Para el cajetín de la lámina: cuándo y con qué, en corto. */
+  fechas: string;
+  stack: string;
   url: string;
   que: string;
   yo: string;
@@ -63,10 +62,30 @@ export interface Textos {
   };
   /** Qué es cada servicio que sale por el túnel, por id de `plano.json`. */
   servicio: Record<string, { nombre: string; que: string }>;
+  /** La ficha de la portada, al estilo de neofetch. */
+  ficha: {
+    etiqueta: string;
+    maquina: string;
+    sistema: string;
+    sistemaTexto: string;
+    disco: string;
+    discoTexto: string;
+    enMarcha: string;
+    dias: (n: number) => string;
+    piezas: string;
+    piezasTexto: (n: number, webs: number) => string;
+    corren: string;
+    correnTexto: (systemd: number, docker: number, programadas: number) => string;
+    camino: string;
+    caminoTexto: string;
+    lenguajes: string;
+    lenguajesTexto: string;
+    proyectos: string;
+  };
   proyectos: {
     titulo: string;
-    sonidoOn: string;
-    sonidoOff: string;
+    juego: (n: number) => string;
+    cajetin: { proyecto: string; lamina: string; fechas: string; con: string; de: string };
     miParte: string;
     conQue: string;
     historia: string;
@@ -153,10 +172,29 @@ export const TEXTOS: Record<Idioma, Textos> = {
       cropstory: { nombre: "CropStory", que: "La app de un hackathon de la NASA, en contenedores." },
       ficheros: { nombre: "Ficheros", que: "Una web para subir y bajar ficheros." },
     },
+    ficha: {
+      etiqueta: "Ficha de la Raspberry",
+      maquina: "Máquina",
+      sistema: "Sistema",
+      sistemaTexto: "Raspberry Pi OS de 64 bits",
+      disco: "Disco",
+      discoTexto: "microSD, con copias en un pendrive",
+      enMarcha: "En marcha",
+      dias: (n) => `${n} días, desde jun 2026`,
+      piezas: "Piezas",
+      piezasTexto: (n, webs) => `${n} (${webs} webs públicas)`,
+      corren: "Cómo corren",
+      correnTexto: (s, d, p) => `${s} con systemd, ${d} en Docker, ${p} programadas`,
+      camino: "Aprendido aquí",
+      caminoTexto: "Cloudflare Tunnel en julio; WireGuard, Pi-hole y Home Assistant en septiembre; Docker y WebDAV en octubre; MediaPipe en noviembre",
+      lenguajes: "Lenguajes",
+      lenguajesTexto: "Python, TypeScript, Swift y Go",
+      proyectos: "Proyectos",
+    },
     proyectos: {
       titulo: "Proyectos",
-      sonidoOn: "Activar sonido",
-      sonidoOff: "Quitar sonido",
+      juego: (n) => `Juego de ${n} láminas`,
+      cajetin: { proyecto: "Proyecto", lamina: "Lámina", fechas: "Fechas", con: "Con qué", de: "de" },
       miParte: "Mi parte",
       conQue: "Con qué",
       historia: "Historia",
@@ -164,8 +202,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
       lista: [
         {
           nombre: "Nogler",
-          hz: 82.41,
-          grosor: 10,
+          fechas: "feb–may 2025",
+          stack: "Go",
           url: "https://github.com/UNIZAR-30226-2025-04/Backend",
           que: "Un juego de cartas multijugador, hecho en equipo.",
           yo: "Backend: amigos, salas, mensajes y parte de la partida.",
@@ -183,8 +221,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "yagotg.dev",
-          hz: 110,
-          grosor: 8.4,
+          fechas: "sep–dic 2026",
+          stack: "TypeScript",
           url: G + "Yago_personal_page",
           que: "Esta web, y las que fue antes.",
           yo: "Todo: diseño, código y despliegue.",
@@ -197,13 +235,32 @@ export const TEXTOS: Record<Idioma, Textos> = {
             { fecha: "26 sep", que: "Despliegue en cada push" },
             { fecha: "26 sep", que: "El currículum como parte del tiempo" },
             { fecha: "27 sep", que: "Formulario de contacto" },
-            { fecha: "26 dic", que: "El plano y las seis cuerdas" },
+            { fecha: "26 dic", que: "El plano y el juego de láminas" },
+          ],
+        },
+        {
+          nombre: "Comida",
+          fechas: "oct–nov 2026",
+          stack: "FastAPI",
+          url: G + "comida",
+          que: "El menú de la semana y la lista de la compra, comparada entre supermercados.",
+          yo: "Todo: diseño, código y despliegue.",
+          con: "FastAPI. Cada noche apuntaba los precios de Mercadona y Dia, y Claude escribía el menú a partir de lo que estaba barato.",
+          cifra: "42",
+          pie: "commits en tres semanas, del 26 de octubre al 16 de noviembre de 2026. Con su menú, la lista de una semana bajó de 37,31 € a 32,98 €.",
+          ver: "Ver el código",
+          hitos: [
+            { fecha: "26 oct 2026", que: "Primera versión" },
+            { fecha: "11 nov", que: "Nutrición real por cada 100 g" },
+            { fecha: "11 nov", que: "Variantes: seco, cocido, de bote" },
+            { fecha: "13 nov", que: "Recetas con lo que hay en casa" },
+            { fecha: "16 nov", que: "Retirada de la Raspberry" },
           ],
         },
         {
           nombre: "Tom",
-          hz: 146.83,
-          grosor: 6.8,
+          fechas: "oct–dic 2026",
+          stack: "FastAPI y SwiftUI",
           url: G + "todo",
           que: "Mi día en una app: hábitos, entreno, salud y tareas.",
           yo: "Todo: diseño, código y despliegue.",
@@ -221,8 +278,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "Gastos",
-          hz: 196,
-          grosor: 5,
+          fechas: "oct–dic 2026",
+          stack: "FastAPI",
           url: G + "gastos",
           que: "Cuánto gasto en cada ciclo de cobro, con presupuestos, reglas y viajes.",
           yo: "Todo: diseño, código y despliegue.",
@@ -240,8 +297,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "CropStory",
-          hz: 246.94,
-          grosor: 3.2,
+          fechas: "14–15 nov 2026",
+          stack: "Python y React",
           url: "https://cropstory.yagotg.dev",
           que: "Qué le pasó a una cosecha, con datos de la NASA y artículos científicos.",
           yo: "Diseño, asistente de casos, línea temporal, comparador de rotaciones e informe en PDF.",
@@ -259,8 +316,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "NoScroll",
-          hz: 329.63,
-          grosor: 1.8,
+          fechas: "22 nov 2026",
+          stack: "Swift",
           url: G + "NoScroll",
           que: "Instagram sin Reels y YouTube sin Shorts, para iPhone.",
           yo: "Todo.",
@@ -422,10 +479,29 @@ export const TEXTOS: Record<Idioma, Textos> = {
       cropstory: { nombre: "CropStory", que: "A NASA hackathon app, in containers." },
       ficheros: { nombre: "Files", que: "A web page to upload and download files." },
     },
+    ficha: {
+      etiqueta: "Raspberry spec sheet",
+      maquina: "Machine",
+      sistema: "System",
+      sistemaTexto: "Raspberry Pi OS, 64-bit",
+      disco: "Storage",
+      discoTexto: "microSD, backed up to a USB stick",
+      enMarcha: "Running",
+      dias: (n) => `${n} days, since Jun 2026`,
+      piezas: "Pieces",
+      piezasTexto: (n, webs) => `${n} (${webs} public sites)`,
+      corren: "Running as",
+      correnTexto: (s, d, p) => `${s} systemd services, ${d} in Docker, ${p} scheduled`,
+      camino: "Learned here",
+      caminoTexto: "Cloudflare Tunnel in July; WireGuard, Pi-hole and Home Assistant in September; Docker and WebDAV in October; MediaPipe in November",
+      lenguajes: "Languages",
+      lenguajesTexto: "Python, TypeScript, Swift and Go",
+      proyectos: "Projects",
+    },
     proyectos: {
       titulo: "Projects",
-      sonidoOn: "Turn sound on",
-      sonidoOff: "Turn sound off",
+      juego: (n) => `A set of ${n} sheets`,
+      cajetin: { proyecto: "Project", lamina: "Sheet", fechas: "Dates", con: "Built with", de: "of" },
       miParte: "My part",
       conQue: "Built with",
       historia: "History",
@@ -433,8 +509,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
       lista: [
         {
           nombre: "Nogler",
-          hz: 82.41,
-          grosor: 10,
+          fechas: "Feb–May 2025",
+          stack: "Go",
           url: "https://github.com/UNIZAR-30226-2025-04/Backend",
           que: "A multiplayer card game, built as a team.",
           yo: "Backend: friends, lobbies, messages and part of the game itself.",
@@ -452,8 +528,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "yagotg.dev",
-          hz: 110,
-          grosor: 8.4,
+          fechas: "Sep–Dec 2026",
+          stack: "TypeScript",
           url: G + "Yago_personal_page",
           que: "This website, and everything it was before.",
           yo: "All of it: design, code and deployment.",
@@ -466,13 +542,32 @@ export const TEXTOS: Record<Idioma, Textos> = {
             { fecha: "26 Sep", que: "Deploy on every push" },
             { fecha: "26 Sep", que: "The CV as a weather report" },
             { fecha: "27 Sep", que: "Contact form" },
-            { fecha: "26 Dec", que: "The blueprint and the six strings" },
+            { fecha: "26 Dec", que: "The blueprint and the set of sheets" },
+          ],
+        },
+        {
+          nombre: "Comida",
+          fechas: "Oct–Nov 2026",
+          stack: "FastAPI",
+          url: G + "comida",
+          que: "The week's meal plan and the shopping list, compared across supermarkets.",
+          yo: "All of it: design, code and deployment.",
+          con: "FastAPI. Every night it logged Mercadona and Dia prices, and Claude wrote the meal plan around what was cheap.",
+          cifra: "42",
+          pie: "commits in three weeks, from 26 October to 16 November 2026. With its meal plan, a week's shopping list went from €37.31 to €32.98.",
+          ver: "See the code",
+          hitos: [
+            { fecha: "26 Oct 2026", que: "First version" },
+            { fecha: "11 Nov", que: "Real nutrition per 100 g" },
+            { fecha: "11 Nov", que: "Variants: dry, cooked, canned" },
+            { fecha: "13 Nov", que: "Recipes from what's at home" },
+            { fecha: "16 Nov", que: "Retired from the Raspberry" },
           ],
         },
         {
           nombre: "Tom",
-          hz: 146.83,
-          grosor: 6.8,
+          fechas: "Oct–Dec 2026",
+          stack: "FastAPI and SwiftUI",
           url: G + "todo",
           que: "My day in one app: habits, training, health and to-dos.",
           yo: "All of it: design, code and deployment.",
@@ -490,8 +585,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "Gastos",
-          hz: 196,
-          grosor: 5,
+          fechas: "Oct–Dec 2026",
+          stack: "FastAPI",
           url: G + "gastos",
           que: "What I spend in each pay cycle, with budgets, rules and trips.",
           yo: "All of it: design, code and deployment.",
@@ -509,8 +604,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "CropStory",
-          hz: 246.94,
-          grosor: 3.2,
+          fechas: "14–15 Nov 2026",
+          stack: "Python and React",
           url: "https://cropstory.yagotg.dev",
           que: "What happened to a harvest, told with NASA data and scientific papers.",
           yo: "Design, case wizard, timeline, crop rotation comparison and PDF report.",
@@ -528,8 +623,8 @@ export const TEXTOS: Record<Idioma, Textos> = {
         },
         {
           nombre: "NoScroll",
-          hz: 329.63,
-          grosor: 1.8,
+          fechas: "22 Nov 2026",
+          stack: "Swift",
           url: G + "NoScroll",
           que: "Instagram without Reels and YouTube without Shorts, for iPhone.",
           yo: "All of it.",

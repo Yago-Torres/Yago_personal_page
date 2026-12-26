@@ -39,14 +39,14 @@ const CALIBRACION = {
   SOLAPE: 24,
 };
 
-/** Colores del papel y del cianotipo, en RGB. */
+/** Colores del papel y del cianotipo (el de por defecto), en RGB. Los mismos que los tokens de estilo.css. */
 const COLOR = {
   papel: [244, 245, 242],
   linea: [18, 44, 176],
-  cianoPapel: [16, 52, 148],
+  cianoPapel: [15, 46, 134],
   cianoLinea: [226, 236, 255],
   acento: "#ff4a1c",
-  acentoCiano: "#ffd23f",
+  acentoCiano: "#ffb21e",
 } as const;
 
 /** Bloques de la capa de servicios en la placa de 10 × 7: tres columnas, dos filas. */
@@ -71,6 +71,7 @@ export function montaPlano(raiz: HTMLElement) {
   const cv = raiz.querySelector<HTMLCanvasElement>(".plano__lienzo")!;
   const nom = raiz.querySelector<HTMLElement>(".plano__nombre")!;
   const pis = raiz.querySelector<HTMLElement>(".plano__pista");
+  const fic = raiz.querySelector<HTMLElement>(".ficha");
   const txt = raiz.querySelector<HTMLElement>(".plano__capas")!;
   const capas = [...raiz.querySelectorAll<HTMLElement>(".capa")];
   const pasos = [...raiz.querySelectorAll<HTMLButtonElement>("[data-ir]")];
@@ -97,7 +98,7 @@ export function montaPlano(raiz: HTMLElement) {
   let yw = 0;
   let ptc = 0;
   let a = 0;
-  let ci = 0;
+  let ci = document.documentElement.dataset.tema === "papel" ? 0 : 1;
   let fy: number | null = null;
   let t0 = 0;
   let viaje = 0;
@@ -170,7 +171,7 @@ export function montaPlano(raiz: HTMLElement) {
   });
 
   /* ─── cianotipo ─── */
-  const esCiano = () => document.documentElement.dataset.tema === "ciano";
+  const esCiano = () => document.documentElement.dataset.tema !== "papel";
 
   /* ─── dibujo ─── */
   function pinta(t: number) {
@@ -542,6 +543,10 @@ export function montaPlano(raiz: HTMLElement) {
     nom.style.opacity = String(ini);
     nom.style.transform = `translate3d(0,${(-a * 50).toFixed(1)}px,0)`;
     if (pis) pis.style.opacity = String(ini);
+    if (fic) {
+      fic.style.opacity = String(ini);
+      fic.style.visibility = ini > 0 ? "" : "hidden";
+    }
     txt.style.opacity = String(cl((a - 0.55) * 3));
     txt.style.pointerEvents = a > 0.55 ? "" : "none";
   }

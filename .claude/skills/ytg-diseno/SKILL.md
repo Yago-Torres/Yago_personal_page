@@ -1,6 +1,6 @@
 ---
 name: ytg-diseno
-description: Sistema de diseño de yagotg.dev, la web personal de Yago Torres. Cargar SIEMPRE antes de escribir o modificar HTML, CSS, textos de la interfaz, el plano de la portada o las cuerdas de proyectos. Define la estética Swiss, los colores, la tipografía, el plano técnico, las seis cuerdas y lo descartado.
+description: Sistema de diseño de yagotg.dev, la web personal de Yago Torres. Cargar SIEMPRE antes de escribir o modificar HTML, CSS, textos de la interfaz, el plano de la portada, la ficha o las láminas de proyectos. Define la estética Swiss, los colores, la tipografía, el plano técnico, la ficha tipo neofetch, el juego de láminas y lo descartado.
 ---
 
 # Sistema de diseño de yagotg.dev
@@ -10,24 +10,32 @@ sin degradados. **Un único elemento enorme por pantalla**: el nombre, el títul
 la cifra. Lo demás es texto de 18px.
 
 La referencia visual exacta son los prototipos de la rama `diseno-referencia`
-(`referencia/plano.html`, `referencia/cuerdas.html` y `referencia/capturas/`). Si la
-descripción y los prototipos no coinciden, mandan los prototipos en lo visual. Esa rama no se
-fusiona.
+(`referencia/plano.html` y `referencia/capturas/`). Si la descripción y los prototipos no
+coinciden, mandan los prototipos en lo visual. Esa rama no se fusiona. Las cuerdas de
+`referencia/cuerdas.html` se descartaron el 26/12/2026: Yago eligió el juego de láminas.
 
 ## Tipografía
 - Archivo variable, servida en local (`public/fuentes/archivo.woff2`, licencia OFL al lado).
 - Títulos de 700 a 800, interlineado de 0.82 a 0.92 y tracking negativo (−0.045em a −0.07em).
 - Texto a 18px, interlineado 1.45. Navegación a 16–17px.
+- La ficha y los números de lámina usan la mono del sistema (`--mono`): no se sirve otra fuente.
 - **Los títulos solo nombran la sección.** Nada de eslóganes ni frases tipo Medium.
 
 ## Color
-| Dónde | Fondo | Texto | Líneas | Acento |
-|---|---|---|---|---|
-| Plano, papel | `#F4F5F2` | `#10131C` | `#122CB0` | `#FF4A1C` |
-| Plano, cianotipo | `#103494` | `#EEF3FF` | `#E2ECFF` | `#FFD23F` |
-| Proyectos | `#FFD60A` | `#111111` | `#111111` | — |
+Una sola paleta para toda la web, **Cianotipo**, elegida por Yago el 26/12/2026 entre seis.
+El papel es la alternativa del botón de la cabecera y se recuerda en el navegador. Los tokens
+están en `src/estilo.css` y el canvas usa los mismos en `COLOR` de `src/plano.ts`.
 
-El acento rojo es solo para el punto de la petición y la cruz del plóter.
+| Token | Cianotipo (por defecto) | Papel |
+|---|---|---|
+| `--papel` (fondo) | `#0F2E86` | `#F4F5F2` |
+| `--tinta` (texto) | `#EAF0FF` | `#10131C` |
+| `--linea` | `#9DB8FF` (en el canvas, `#E2ECFF`) | `#122CB0` |
+| `--acento` | `#FFB21E` | `#FF4A1C` |
+| `--suave` (texto secundario) | `#A9B8E0` | `#4A4F5C` |
+| `--tinte` (fondo de proyectos) | `#173A9C` | `#E3E7F4` |
+
+El acento es para el punto de la petición, la lámina señalada, las cifras y lo que se mueve.
 
 ## Portada: plano técnico
 - «Yago Torres» enorme, solapado con el dibujo. Debajo (en la cabecera): «Ingeniero de software.
@@ -40,14 +48,29 @@ El acento rojo es solo para el punto de la petición y la cruz del plóter.
 - Los bloques de la capa de servicios son los que salen por el túnel según `plano.json`. Al pasar
   el ratón, tocar o enfocar uno, se eleva, dice qué es y el punto rojo va hacia él.
 - Botones para saltar a cada capa (se ocultan en móvil, como en la referencia).
-- Botón para ver el plano en cianotipo; se recuerda en el navegador.
+- Botón para ver la web en papel; se recuerda en el navegador.
 
-## Proyectos: seis cuerdas
-- Nogler, yagotg.dev, Tom, Gastos, CropStory y NoScroll, de la cuerda más gruesa a la más fina.
-- La cuerda vibra por donde pasa el ratón. Cada traste es un hito con fecha; al tocarlo suena su
-  nota (pentatónica sobre la cuerda al aire). Sonido apagado por defecto, con Web Audio.
-- Al pulsar un nombre se abre: qué es, mi parte, con qué está hecho, historia y enlace, y una
-  cifra enorme o una imagen real. En móvil, los hitos van en lista.
+## Portada: la ficha
+- Como la salida de neofetch, adaptada al plano: `yago@yagotg.dev`, una raya y filas de clave
+  (en color de línea) y valor, en mono. Abajo, los cinco colores de la paleta.
+- Filas: máquina, sistema, disco, días en marcha, piezas, cómo corren, aprendido aquí,
+  lenguajes y proyectos. Todo sale de `plano.json` y de la historia de la auditoría.
+- En escritorio va bajo el nombre; si no cabe, `main.ts` quita filas por orden
+  (`ficha--corta`, `ficha--mini`) y, en último caso, la oculta. En tablet y móvil va abajo, a todo
+  el ancho, con menos filas. Se apaga al bajar, como la pista.
+- Es una ficha quieta: nada de terminal en el que se escriba.
+
+## Proyectos: juego de láminas
+- Siete láminas por orden de inicio: Nogler, yagotg.dev, Comida, Tom, Gastos, CropStory y
+  NoScroll (P-01 a P-07). Fondo `--tinte`.
+- A la izquierda, la lista: número, nombre enorme y fechas. Al señalar una fila, el nombre se
+  adelanta 8px y la raya de debajo se alarga.
+- A la derecha, pegada (sticky), la lámina: el número enorme en acento, que cambia con un
+  deslizamiento vertical como un cartel de estación, y un cajetín con proyecto, lámina, fechas y
+  con qué.
+- Al pulsar se abre la ficha: qué es, mi parte, con qué, historia y enlace, y una cifra enorme o
+  una imagen real. Solo una abierta. Sin JavaScript se ven todas abiertas.
+- En móvil no hay lámina: la lista y la ficha, con el cajetín dentro.
 - Nada de capturas con datos inventados.
 
 ## Voz
@@ -58,7 +81,9 @@ de exclamación. Las etapas profesionales no llevan nombres de clientes ni proye
 - El parte meteorológico, la azotea en 3D, las tarjetas de cristal y el cielo como fondo.
 - Chasis amarillo y estética Teenage Engineering; Y2K, cromados y arcoíris.
 - Tramado y post-proceso de dither; low-poly con caras planas.
-- Terminales, intérpretes de comandos y emuladores de consola.
+- Terminales, intérpretes de comandos y emuladores de consola (la ficha tipo neofetch sí: es
+  texto quieto).
+- Las seis cuerdas de guitarra, el amarillo de proyectos y el sonido con Web Audio.
 - El jardín: la isla flotante, las plantas como proyectos y los estratos.
 - Las islas y la estética de Tom: Tom es un proyecto más.
 - Tarjetas, sombras, degradados y formulario de contacto.

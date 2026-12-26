@@ -1,9 +1,10 @@
 # yagotg.dev
 
-Mi web personal: el plano técnico de mi homelab, mis proyectos en seis cuerdas de guitarra,
-trayectoria, música y contacto. En español y en inglés.
+Mi web personal: el plano técnico de mi homelab en cianotipo, una ficha de la Raspberry al
+estilo de neofetch, mis proyectos como un juego de láminas, trayectoria, música y contacto.
+En español y en inglés.
 
-Vite y TypeScript sin framework; el plano es canvas 2D y las cuerdas, SVG y Web Audio.
+Vite y TypeScript sin framework; el plano es canvas 2D y las láminas, HTML y CSS.
 Se sirve desde un contenedor con nginx.
 
 ```

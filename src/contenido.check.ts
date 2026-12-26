@@ -31,18 +31,21 @@ for (const idioma of ["es", "en"] as const) {
   for (const id of SERVICIOS_PLANO) ok(t.servicio[id], `${idioma}: falta la descripción de ${id}`);
   for (const c of CAPAS_PI) ok(t.homelab.capas[c], `${idioma}: falta el nombre de la capa ${c}`);
   for (const s of piezas()) if (s.ejecucion) ok(t.homelab.ejecucion[s.ejecucion], `${idioma}: falta cómo se ejecuta «${s.ejecucion}»`);
-  ok(t.proyectos.lista.map((p) => p.nombre).join() === "Nogler,yagotg.dev,Tom,Gastos,CropStory,NoScroll", `${idioma}: las seis cuerdas, en orden`);
-  for (const p of t.proyectos.lista) ok(p.hitos.length >= 1 && p.hitos.length <= 5, `${idioma}: ${p.nombre} tiene de 1 a 5 hitos (uno por nota de la escala)`);
+  ok(t.proyectos.lista.map((p) => p.nombre).join() === "Nogler,yagotg.dev,Comida,Tom,Gastos,CropStory,NoScroll", `${idioma}: las siete láminas, por orden de inicio`);
+  for (const p of t.proyectos.lista) {
+    ok(p.hitos.length >= 1 && p.hitos.length <= 5, `${idioma}: ${p.nombre} tiene de 1 a 5 hitos (caben en la ficha)`);
+    ok(p.fechas && p.stack, `${idioma}: ${p.nombre} necesita fechas y stack para el cajetín`);
+  }
 }
 TEXTOS.es.proyectos.lista.forEach((p, i) => {
   const en = TEXTOS.en.proyectos.lista[i]!;
   ok(p.hitos.length === en.hitos.length, `${p.nombre}: mismos hitos en los dos idiomas`);
-  ok(p.url === en.url && p.hz === en.hz, `${p.nombre}: mismo enlace y nota en los dos idiomas`);
+  ok(p.url === en.url && p.cifra === en.cifra, `${p.nombre}: mismo enlace y cifra en los dos idiomas`);
 });
 for (const s of piezas()) ok(TEXTOS.en.nombres?.[s.id], `en: falta el nombre de ${s.id}`);
 
 // 3. Lo que no puede salir en la web.
-const NO = [/\bComida\b/i, /\bLimpiar\b/i, /Bloste/i, /nebulin/i, /app-dormir/i, /href="\/aitana/i, /\[[^\]]*\]/];
+const NO = [/\bLimpiar\b/i, /Bloste/i, /nebulin/i, /app-dormir/i, /href="\/aitana/i, /\[[^\]]*\]/];
 for (const pagina of ["inicio", "homelab"] as const)
   for (const idioma of ["es", "en"] as const) {
     const html = renderiza(pagina, idioma).replace(/<script[\s\S]*?<\/script>/g, "");
