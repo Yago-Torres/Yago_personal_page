@@ -1,0 +1,478 @@
+{
+  "descripcion": "Plano del homelab: capas, servicios y conexiones comprobadas el 26/12/2026. Sin IPs, puertos, rutas, versiones ni dominios.",
+  "actualizado": "2026-12-26",
+  "maquina": {
+    "tipo": "Raspberry Pi 4",
+    "memoria": "4 GB",
+    "sistema": "Raspberry Pi OS de 64 bits",
+    "disco": "microSD",
+    "copias": "pendrive USB"
+  },
+  "capas": [
+    {
+      "id": "fuera",
+      "nombre": "Internet y servicios externos"
+    },
+    {
+      "id": "borde",
+      "nombre": "Entrada: túnel, Access y VPN"
+    },
+    {
+      "id": "apps",
+      "nombre": "Apps web"
+    },
+    {
+      "id": "bots",
+      "nombre": "Bots y trabajos en segundo plano"
+    },
+    {
+      "id": "base",
+      "nombre": "Servicios de la casa"
+    },
+    {
+      "id": "operacion",
+      "nombre": "Copias, avisos y mantenimiento"
+    },
+    {
+      "id": "clientes",
+      "nombre": "Aparatos que lo usan"
+    }
+  ],
+  "servicios": [
+    {
+      "id": "cloudflare",
+      "capa": "fuera",
+      "nombre": "Cloudflare (túnel, Access y DNS)"
+    },
+    {
+      "id": "telegram",
+      "capa": "fuera",
+      "nombre": "Telegram"
+    },
+    {
+      "id": "github",
+      "capa": "fuera",
+      "nombre": "GitHub y GitHub Actions"
+    },
+    {
+      "id": "claude",
+      "capa": "fuera",
+      "nombre": "API de Claude"
+    },
+    {
+      "id": "datos-externos",
+      "capa": "fuera",
+      "nombre": "APIs de bolsa, bancos y tiempo"
+    },
+    {
+      "id": "whatsapp",
+      "capa": "fuera",
+      "nombre": "WhatsApp"
+    },
+    {
+      "id": "cloudflared",
+      "capa": "borde",
+      "nombre": "cloudflared",
+      "ejecucion": "contenedor"
+    },
+    {
+      "id": "wireguard",
+      "capa": "borde",
+      "nombre": "VPN WireGuard",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "ddns",
+      "capa": "borde",
+      "nombre": "DNS dinámico de la VPN",
+      "ejecucion": "timer"
+    },
+    {
+      "id": "tom",
+      "capa": "apps",
+      "nombre": "Tom",
+      "ejecucion": "systemd",
+      "publico": true,
+      "proteccion": [
+        "Cloudflare Access",
+        "contraseña de la app"
+      ]
+    },
+    {
+      "id": "tom-2",
+      "capa": "apps",
+      "nombre": "Tom, segunda instancia (mismo código, otros datos)",
+      "ejecucion": "systemd",
+      "publico": "sin comprobar"
+    },
+    {
+      "id": "gastos",
+      "capa": "apps",
+      "nombre": "Gastos (dos instancias)",
+      "ejecucion": "systemd",
+      "publico": true,
+      "proteccion": [
+        "Cloudflare Access"
+      ]
+    },
+    {
+      "id": "invest",
+      "capa": "apps",
+      "nombre": "Invest",
+      "ejecucion": "systemd",
+      "publico": true,
+      "proteccion": [
+        "Cloudflare Access"
+      ]
+    },
+    {
+      "id": "podcasts",
+      "capa": "apps",
+      "nombre": "Podcasts a mp3",
+      "ejecucion": "systemd",
+      "publico": true,
+      "proteccion": [
+        "Cloudflare Access por correo"
+      ]
+    },
+    {
+      "id": "cropstory",
+      "capa": "apps",
+      "nombre": "Cropstory (web, API y base de datos)",
+      "ejecucion": "contenedores",
+      "publico": "sin comprobar"
+    },
+    {
+      "id": "ficheros",
+      "capa": "apps",
+      "nombre": "Explorador de ficheros",
+      "ejecucion": "contenedor",
+      "publico": true,
+      "proteccion": [
+        "Cloudflare Access"
+      ]
+    },
+    {
+      "id": "certis",
+      "capa": "apps",
+      "nombre": "Sincronización de Certis",
+      "ejecucion": "systemd",
+      "publico": false,
+      "proteccion": [
+        "token"
+      ]
+    },
+    {
+      "id": "bot-tom",
+      "capa": "bots",
+      "nombre": "Bot de Tom",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "cerebro",
+      "capa": "bots",
+      "nombre": "Cerebro, bot del vault",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "tranvia",
+      "capa": "bots",
+      "nombre": "Tranvía (API para la pantalla y bot)",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "escalada",
+      "capa": "bots",
+      "nombre": "Análisis de escalada",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "reunion",
+      "capa": "bots",
+      "nombre": "Aviso de reunión",
+      "ejecucion": "systemd",
+      "publico": false,
+      "proteccion": [
+        "token"
+      ]
+    },
+    {
+      "id": "tareas-programadas",
+      "capa": "bots",
+      "nombre": "Tareas programadas de Tom, Gastos e Invest",
+      "ejecucion": "timers"
+    },
+    {
+      "id": "pihole",
+      "capa": "base",
+      "nombre": "Pi-hole (DNS y DHCP)",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "homeassistant",
+      "capa": "base",
+      "nombre": "Home Assistant",
+      "ejecucion": "contenedor"
+    },
+    {
+      "id": "webdav",
+      "capa": "base",
+      "nombre": "WebDAV del vault (dos)",
+      "ejecucion": "systemd",
+      "proteccion": [
+        "usuario y contraseña"
+      ]
+    },
+    {
+      "id": "vault",
+      "capa": "base",
+      "nombre": "Vault de Obsidian",
+      "ejecucion": "ficheros"
+    },
+    {
+      "id": "copias",
+      "capa": "operacion",
+      "nombre": "Foto diaria al pendrive, SQLite con historial y simulacro mensual",
+      "ejecucion": "timers"
+    },
+    {
+      "id": "foto-git",
+      "capa": "operacion",
+      "nombre": "Foto de la configuración del sistema en git",
+      "ejecucion": "timer"
+    },
+    {
+      "id": "vigia",
+      "capa": "operacion",
+      "nombre": "Vigía",
+      "ejecucion": "systemd"
+    },
+    {
+      "id": "revision",
+      "capa": "operacion",
+      "nombre": "Revisión semanal de logs con Claude y métricas",
+      "ejecucion": "timers"
+    },
+    {
+      "id": "mantenimiento",
+      "capa": "operacion",
+      "nombre": "Mantenimiento semanal con vuelta atrás",
+      "ejecucion": "timer"
+    },
+    {
+      "id": "movil",
+      "capa": "clientes",
+      "nombre": "iPhone: web, app Tom y atajos"
+    },
+    {
+      "id": "pc",
+      "capa": "clientes",
+      "nombre": "PC: web y app de escritorio"
+    },
+    {
+      "id": "pantalla",
+      "capa": "clientes",
+      "nombre": "Pantalla ESP32 y Kindle del tranvía"
+    },
+    {
+      "id": "casa",
+      "capa": "clientes",
+      "nombre": "Aparatos de la red de casa"
+    }
+  ],
+  "conexiones": [
+    {
+      "de": "movil",
+      "a": "cloudflare",
+      "como": "HTTPS"
+    },
+    {
+      "de": "pc",
+      "a": "cloudflare",
+      "como": "HTTPS"
+    },
+    {
+      "de": "cloudflare",
+      "a": "cloudflared",
+      "como": "túnel saliente desde la Pi"
+    },
+    {
+      "de": "cloudflared",
+      "a": "tom"
+    },
+    {
+      "de": "cloudflared",
+      "a": "gastos"
+    },
+    {
+      "de": "cloudflared",
+      "a": "invest"
+    },
+    {
+      "de": "cloudflared",
+      "a": "podcasts"
+    },
+    {
+      "de": "cloudflared",
+      "a": "ficheros"
+    },
+    {
+      "de": "cloudflared",
+      "a": "cropstory",
+      "como": "red de contenedores"
+    },
+    {
+      "de": "movil",
+      "a": "wireguard",
+      "como": "VPN"
+    },
+    {
+      "de": "pc",
+      "a": "wireguard",
+      "como": "VPN"
+    },
+    {
+      "de": "ddns",
+      "a": "cloudflare",
+      "como": "actualiza el registro de la VPN"
+    },
+    {
+      "de": "tom",
+      "a": "vault",
+      "como": "tareas y diario"
+    },
+    {
+      "de": "tom",
+      "a": "gastos",
+      "como": "reenvío con un solo login"
+    },
+    {
+      "de": "tom",
+      "a": "invest",
+      "como": "cartera real"
+    },
+    {
+      "de": "tom",
+      "a": "datos-externos"
+    },
+    {
+      "de": "invest",
+      "a": "datos-externos",
+      "como": "con caché de DNS y ritmo"
+    },
+    {
+      "de": "invest",
+      "a": "claude"
+    },
+    {
+      "de": "bot-tom",
+      "a": "telegram"
+    },
+    {
+      "de": "bot-tom",
+      "a": "tom"
+    },
+    {
+      "de": "cerebro",
+      "a": "telegram"
+    },
+    {
+      "de": "cerebro",
+      "a": "vault"
+    },
+    {
+      "de": "cerebro",
+      "a": "claude"
+    },
+    {
+      "de": "escalada",
+      "a": "telegram"
+    },
+    {
+      "de": "escalada",
+      "a": "claude"
+    },
+    {
+      "de": "tranvia",
+      "a": "telegram"
+    },
+    {
+      "de": "tranvia",
+      "a": "pantalla"
+    },
+    {
+      "de": "reunion",
+      "a": "whatsapp"
+    },
+    {
+      "de": "pc",
+      "a": "reunion",
+      "como": "red de casa, con token"
+    },
+    {
+      "de": "certis",
+      "a": "pc",
+      "como": "red de casa, con token"
+    },
+    {
+      "de": "certis",
+      "a": "movil",
+      "como": "red de casa, con token"
+    },
+    {
+      "de": "webdav",
+      "a": "vault"
+    },
+    {
+      "de": "movil",
+      "a": "webdav",
+      "como": "sincronización de Obsidian"
+    },
+    {
+      "de": "pc",
+      "a": "webdav",
+      "como": "sincronización de Obsidian, carpeta aparte"
+    },
+    {
+      "de": "casa",
+      "a": "pihole",
+      "como": "DNS y DHCP"
+    },
+    {
+      "de": "homeassistant",
+      "a": "casa"
+    },
+    {
+      "de": "vigia",
+      "a": "telegram"
+    },
+    {
+      "de": "revision",
+      "a": "claude"
+    },
+    {
+      "de": "revision",
+      "a": "telegram"
+    },
+    {
+      "de": "copias",
+      "a": "github",
+      "como": "el vault, a un repo privado cada noche"
+    },
+    {
+      "de": "tom",
+      "a": "github",
+      "como": "copia limpia publicada a mano"
+    },
+    {
+      "de": "github",
+      "a": "movil",
+      "como": "Actions compila la app de iPhone"
+    },
+    {
+      "de": "github",
+      "a": "pc",
+      "como": "Actions compila la app de escritorio"
+    }
+  ]
+}

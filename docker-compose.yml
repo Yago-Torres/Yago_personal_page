@@ -1,0 +1,21 @@
+# Uso: YTG_PUERTO=<puerto libre> docker compose up -d --build
+# Por defecto solo escucha en 127.0.0.1. Para verla desde la red de casa:
+#   YTG_IP=<IP de la Raspberry en la LAN> YTG_PUERTO=<puerto libre> docker compose up -d --build
+# No la publica en internet: eso lo haría el túnel, que aquí no se toca.
+services:
+  web:
+    build: .
+    image: yagotg-web:local
+    container_name: yagotg-web
+    platform: linux/arm64
+    ports:
+      - "${YTG_IP:-127.0.0.1}:${YTG_PUERTO:?elige un puerto libre con YTG_PUERTO}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Sin reinicio automático mientras sea una vista previa. En producción: YTG_REINICIO=unless-stopped
+    restart: ${YTG_REINICIO:-no}

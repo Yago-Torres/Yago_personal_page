@@ -1,154 +1,64 @@
 ---
 name: ytg-diseno
-description: Sistema de diseño de yagotg.dev (YTG-01), la web personal de Yago Torres. Cargar SIEMPRE antes de escribir o modificar HTML, CSS, copy de la interfaz o la escena 3D de este proyecto. Define la jerarquía tipográfica, el acento único, la retícula, la regla de contenido y el papel del objeto 3D.
+description: Sistema de diseño de yagotg.dev, la web personal de Yago Torres. Cargar SIEMPRE antes de escribir o modificar HTML, CSS, textos de la interfaz, el plano de la portada o las cuerdas de proyectos. Define la estética Swiss, los colores, la tipografía, el plano técnico, las seis cuerdas y lo descartado.
 ---
 
-# Sistema de diseño YTG-01
+# Sistema de diseño de yagotg.dev
 
-**Una app del tiempo de verdad**, al estilo de la de Apple: fondo en degradado
-que cambia con la condición y la hora, texto claro, temperatura enorme y fina
-arriba, y debajo una retícula de tarjetas translúcidas con título en
-versalitas y su icono. La azotea en 3D flota entre la cabecera y las tarjetas:
-pequeña y **sin marco**, nunca dentro de una caja.
+**Swiss minimalista.** Mucho aire, todo alineado a la izquierda, sin tarjetas, sin sombras y
+sin degradados. **Un único elemento enorme por pantalla**: el nombre, el título de la sección o
+la cifra. Lo demás es texto de 18px.
 
-## La metáfora
+La referencia visual exacta son los prototipos de la rama `diseno-referencia`
+(`referencia/plano.html`, `referencia/cuerdas.html` y `referencia/capturas/`). Si la
+descripción y los prototipos no coinciden, mandan los prototipos en lo visual. Esa rama no se
+fusiona.
 
-El currículum se lee **como un parte meteorológico**. Cada widget de una app
-del tiempo sostiene una parte del CV, y la traducción es fija:
-
-| Widget | Contenido |
-|---|---|
-| Cabecera | El tiempo real de la ciudad elegida y quién es Yago |
-| Próximas horas | Certificaciones pendientes |
-| Pronóstico | Experiencia: cada etapa es un día |
-| Viento | El stack, con velocidad en % |
-| Amanecer y atardecer | La carrera, de Zaragoza a Konstanz |
-| Avisos | Premios, en formato aviso meteorológico |
-| Estaciones | Proyectos propios |
-
-El selector de ciudad (Tudela · Zaragoza · Madrid) cambia el tiempo real y con
-él la escena.
-
-## La azotea y su agenda
-
-La azotea es medio estudio: escritorio, piano, guitarras, micro de grabación,
-cama y macetas. Yago hace una cosa u otra según esta prioridad, y no otra:
-
-1. Llueve en la ciudad elegida → saca el paraguas.
-2. De 23:00 a 08:00 → duerme.
-3. De lunes a viernes, de 08:00 a 17:00 → trabaja en el escritorio.
-4. El resto del tiempo → va rotando entre piano, guitarra, micro y regar.
-
-**Pulsar un trasto** manda a Yago a usarlo un rato, y después vuelve a su
-agenda. Señalar una etapa del pronóstico hace lo mismo. Nada de estados que no
-salgan de la lectura del tiempo o de la agenda.
-
-## La regla madre
-
-> **El contenido está en el HTML. El 3D lo ilustra, no lo contiene.**
-
-Todo el currículum —etapas, proyectos, stack, formación, premios,
-certificaciones— vive como HTML semántico en `index.html`. La escena 3D lee del
-documento (`[data-planta]`, `[data-vigor]`, `[data-peso]`), nunca al revés.
-Consecuencia directa: la página se lee sin JavaScript, con teclado y con lector
-de pantalla. **Eso no se recorta nunca.**
-
-Si necesitas un dato nuevo en la escena, añádelo como atributo `data-` en el
-HTML donde ya está ese contenido. No crees un fichero de datos paralelo: se
-desincroniza y duplica la verdad.
-
-## Jerarquía
-
-1. **Titulares**: Anton, mayúsculas, interlineado 0.86, tamaños grandes de
-   verdad (`clamp` hasta 100px o más). Es el elemento principal de cada sección.
-2. **Texto**: Archivo. Párrafos cortos, ancho máximo ~44ch.
-3. **Etiquetas y cifras**: monoespaciada, 11px, `letter-spacing: .18em`,
-   mayúsculas, en `--tinta-media`. Son el detalle técnico que da carácter.
+## Tipografía
+- Archivo variable, servida en local (`public/fuentes/archivo.woff2`, licencia OFL al lado).
+- Títulos de 700 a 800, interlineado de 0.82 a 0.92 y tracking negativo (−0.045em a −0.07em).
+- Texto a 18px, interlineado 1.45. Navegación a 16–17px.
+- **Los títulos solo nombran la sección.** Nada de eslóganes ni frases tipo Medium.
 
 ## Color
+| Dónde | Fondo | Texto | Líneas | Acento |
+|---|---|---|---|---|
+| Plano, papel | `#F4F5F2` | `#10131C` | `#122CB0` | `#FF4A1C` |
+| Plano, cianotipo | `#103494` | `#EEF3FF` | `#E2ECFF` | `#FFD23F` |
+| Proyectos | `#FFD60A` | `#111111` | `#111111` | — |
 
-El color de la página lo pone **el cielo**: cada condición y cada turno tienen
-su degradado, declarado en `:root[data-cielo=...]`. El texto es blanco con
-tres niveles de opacidad y las tarjetas son vidrio: blanco al 12 % con
-`backdrop-filter`. Los únicos acentos son el ámbar del sol y el coral de los
-avisos.
+El acento rojo es solo para el punto de la petición y la cruz del plóter.
 
-Regla vieja, ya no vigente en la página (sí en el espíritu): un solo acento y
-neutros alrededor. Nada de paletas de caramelo, nada de
-arcoíris, nada de degradados de color.
+## Portada: plano técnico
+- «Yago Torres» enorme, solapado con el dibujo. Debajo (en la cabecera): «Ingeniero de software.
+  Agentes de IA y DevOps.»
+- Al cargar, la planta de la Raspberry se dibuja línea a línea como un plóter, con cotas de 85 y
+  56 mm.
+- Al bajar (scroll nativo y un escenario `position: sticky`), pasa de planta a isométrica y se
+  separa en capas: entrada (A), servicios (B), sistema (C) y máquina (D). La capa activa se
+  rellena de azul y su texto aparece a la izquierda.
+- Los bloques de la capa de servicios son los que salen por el túnel según `plano.json`. Al pasar
+  el ratón, tocar o enfocar uno, se eleva, dice qué es y el punto rojo va hacia él.
+- Botones para saltar a cada capa (se ocultan en móvil, como en la referencia).
+- Botón para ver el plano en cianotipo; se recuerda en el navegador.
 
-- Neutros: `--papel`, `--papel-alto`, `--linea`, `--tinta`, `--tinta-media`
-- Acento: `--acento` y `--acento-baja`, y nada más
-
-El acento se reserva para una palabra del titular, los botones de acción, las
-marcas de las filas y el mensaje del visitante. Si aparece en todas partes deja
-de ser un acento.
-
-**La escena va a color**, con colores creíbles: hormigón, madera, terracota,
-verde de planta, piano negro, sábanas claras. Yago lleva camiseta roja,
-vaqueros y el pelo cobrizo revuelto, que es lo que hace que se le reconozca. Es lo que lo mantiene pegado a la página en vez de
-parecer una ilustración traída de otro sitio. Los tonos están en `TONOS`, en
-`src/escena.ts`.
-
-**De noche en Zaragoza la página se da la vuelta** con
-`:root[data-turno="noche"]`: el papel se vuelve tinta y la tinta papel. El
-acento se mantiene, solo se apaga un punto. Cualquier color nuevo tiene que
-funcionar en los dos turnos, así que siempre va como token.
-
-## Retícula y estructura
-
-- El ancho lo marca `.carril`; el aire lateral es `--gutter`.
-- Las secciones se separan con **reglas de 1px en `--linea`**, no con sombras
-  ni tarjetas flotantes. El sitio es plano: sin biseles, sin brillos, sin
-  sombras de caja.
-- Las listas de contenido son filas con regla arriba, como un índice.
-- Marcas de esquina finas solo alrededor de la escena, y con moderación.
-
-## El objeto 3D
-
-- Fondo transparente: el lienzo deja ver el papel de la página.
-- Movimiento lento y corto: giro de pocos grados por segundo más un paralaje
-  leve con el puntero. Se para al salir de pantalla y con
-  `prefers-reduced-motion`.
-- Solo `three` como dependencia. Nada de post-proceso, motores de física ni
-  librerías de interfaz. Si crees que hace falta una, pregunta.
-- Toda constante que afecte a lo que se ve va en `CALIBRACION`, en mayúsculas,
-  arriba del módulo, con un comentario de una línea diciendo qué pasa si sube.
-
-## /aitana
-
-Hay una página escondida en `aitana/index.html`: un minimundo con una chica y
-un gato gris, sin currículum ni nada que leer. **A ella se llega solo
-escribiendo la dirección.** No la enlaces nunca desde la portada, no la metas
-en ningún menú ni sitemap, y déjale su `noindex`. Si dejas de cumplir eso,
-deja de ser lo que es.
-
-## Regla de contenido, dura
-
-Las etapas profesionales **nunca** llevan nombres de cliente ni de proyecto
-interno: ese trabajo es confidencial. Llevan notas de qué se hizo, qué se usó y
-qué se aprendió. Solo los proyectos propios y públicos tienen nombre y enlace.
-Si dudas de si algo es publicable, no lo publiques y pregunta.
-
-El mensaje que deja el visitante es texto libre. Hoy vive en su navegador, así
-que no hay riesgo. **En cuanto pase a ser compartido necesita moderación antes
-de publicarse**, porque sale en grande con el nombre de Yago debajo.
+## Proyectos: seis cuerdas
+- Nogler, yagotg.dev, Tom, Gastos, CropStory y NoScroll, de la cuerda más gruesa a la más fina.
+- La cuerda vibra por donde pasa el ratón. Cada traste es un hito con fecha; al tocarlo suena su
+  nota (pentatónica sobre la cuerda al aire). Sonido apagado por defecto, con Web Audio.
+- Al pulsar un nombre se abre: qué es, mi parte, con qué está hecho, historia y enlace, y una
+  cifra enorme o una imagen real. En móvil, los hitos van en lista.
+- Nada de capturas con datos inventados.
 
 ## Voz
-
-Castellano, primera persona, frases cortas y sin humo. Nada de emoji, nada de
-signos de exclamación, nada de «apasionado por la tecnología».
-
-- Bien: `Llevé una infraestructura de análisis documental de la nube a on-premise.`
-- Mal: `Experto en soluciones cloud de vanguardia.`
+Castellano (e inglés en `/en`), primera persona, frases cortas y sin humo. Sin emoji ni signos
+de exclamación. Las etapas profesionales no llevan nombres de clientes ni proyectos internos.
 
 ## Lo descartado, para que nadie lo reintroduzca
-
-- Chasis amarillo y estética Teenage Engineering.
-- Estética Y2K: cromados, irisado, plásticos de caramelo, arcoíris.
-- Tramado y post-proceso de dither.
-- Interfaz proyectada sobre la pantalla del aparato en 3D.
-- Terminal, intérprete de comandos y cualquier emulador de consola.
-- Low-poly con caras planas.
-- El jardín: la isla flotante, las plantas como proyectos y los estratos del
-  subsuelo. Sustituido por la azotea y el parte del tiempo.
+- El parte meteorológico, la azotea en 3D, las tarjetas de cristal y el cielo como fondo.
+- Chasis amarillo y estética Teenage Engineering; Y2K, cromados y arcoíris.
+- Tramado y post-proceso de dither; low-poly con caras planas.
+- Terminales, intérpretes de comandos y emuladores de consola.
+- El jardín: la isla flotante, las plantas como proyectos y los estratos.
+- Las islas y la estética de Tom: Tom es un proyecto más.
+- Tarjetas, sombras, degradados y formulario de contacto.
