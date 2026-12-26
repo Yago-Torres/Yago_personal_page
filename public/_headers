@@ -1,0 +1,11 @@
+# Cabeceras de Cloudflare Workers (las mismas que nginx.conf para la copia de la LAN).
+# La CSP lleva el hash del script en línea: si cambia, cámbialo aquí y en nginx.conf
+# (lo comprueba src/contenido.check.ts).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-AOmiJQ78r/GUFRLsLDAQAUBX67msIzfwB3FXYa9e8HU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

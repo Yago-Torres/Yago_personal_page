@@ -5,7 +5,8 @@ estilo de neofetch, mis proyectos como un juego de láminas, trayectoria, músic
 En español y en inglés.
 
 Vite y TypeScript sin framework; el plano es canvas 2D y las láminas, HTML y CSS.
-Se sirve desde un contenedor con nginx.
+Cada push a `main` la despliega en Cloudflare Workers (ficheros estáticos). En casa también
+se sirve desde un contenedor con nginx.
 
 ```
 npm ci && npm run build      # dist/

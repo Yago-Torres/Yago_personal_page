@@ -14,8 +14,12 @@ dibujo, carga la skill `ytg-diseno`.
 - El HTML lo genera `src/paginas.ts` en el build (plugin de `vite.config.ts`). Los ficheros
   `index.html`, `en/`, `homelab/` y `en/homelab/` son solo una marca `<!--ytg:pagina:idioma-->`.
 - Todo el texto, en los dos idiomas, está en `src/contenido/textos.ts`.
-- Se sirve con Docker: imagen multi-stage para ARM64 (`Dockerfile`), nginx sin root
-  (`nginx.conf`) y `docker-compose.yml`. Ya no hay Worker de Cloudflare ni formulario.
+- **yagotg.dev**: cada push a `main` lo despliega `.github/workflows/desplegar.yml` al Worker
+  `ytg-01` (`wrangler.jsonc`), que solo sirve `dist/`: sin código ni formulario. Las cabeceras
+  (CSP con el hash del script en línea) van en `public/_headers`. wrangler no es dependencia:
+  lo instala la acción en versión fija. El dominio está enlazado en Cloudflare y no se toca.
+- **Copia de la LAN**: Docker, imagen multi-stage para ARM64 (`Dockerfile`), nginx sin root
+  (`nginx.conf`, mismas cabeceras) y `docker-compose.yml`.
 
 ## De dónde salen los datos
 - Capas y servicios del plano: `src/contenido/plano.json`, copia tal cual del `plano.json` de la

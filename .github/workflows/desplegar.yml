@@ -1,0 +1,36 @@
+name: Desplegar
+
+# Cada push a main despliega yagotg.dev. Si las comprobaciones o el build fallan,
+# no se despliega nada: el sitio vivo se queda como estaba.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un despliegue a la vez: si llegan dos pushes seguidos, gana el último.
+concurrency:
+  group: desplegar
+  cancel-in-progress: true
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run check:dist
+      # wrangler no es dependencia del repo: lo instala la acción en su versión fija.
+      - name: Desplegar a Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.141.0"
+          command: deploy

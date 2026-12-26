@@ -1,0 +1,12 @@
+// yagotg.dev: el Worker ytg-01 sirve dist/ tal cual, sin código. El dominio está
+// enlazado a este Worker en Cloudflare; no se toca desde aquí.
+// Lo despliega .github/workflows/desplegar.yml en cada push a main.
+{
+  "name": "ytg-01",
+  "compatibility_date": "2026-09-26",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

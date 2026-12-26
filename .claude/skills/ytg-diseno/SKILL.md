@@ -73,8 +73,8 @@ El acento es para el punto de la petición, la lámina señalada, las cifras y l
   y la cifra enorme. Solo una abierta. Sin JavaScript se ven todas abiertas.
 - En móvil no hay lámina: la lista y la ficha, con el cajetín y la captura dentro.
 - Capturas (`public/img/`, webp), siempre de la última versión:
-  - Tom y Gastos: el código público de `~/publicar/{todo,gastos}` arrancado en un contenedor
-    aislado (sin acceso a los datos ni a los servicios de la Pi) con datos inventados, a 390 px
+  - Tom y Gastos: el código de sus repos públicos (`todo` y `gastos`) arrancado en un
+    contenedor aislado, sin datos ni servicios de verdad, con datos inventados, a 390 px
     y escala 2. El `alt` dice que los datos son inventados; Yago lo pidió el 26/12.
   - Comida: la del repo público, que es su última versión (se retiró el 16/11).
   - CropStory, la demo; yagotg.dev, su propia portada. Nogler y NoScroll van sin foto.

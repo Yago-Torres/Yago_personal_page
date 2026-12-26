@@ -52,11 +52,12 @@ for (const pagina of ["inicio", "homelab"] as const)
     for (const r of NO) ok(!r.test(html.replace(/<[^>]+>/g, " ")) && !(r.source.startsWith("href") && r.test(html)), `${pagina}/${idioma}: aparece ${r}`);
   }
 
-// 4. El script en línea coincide con el hash de la CSP de nginx.conf.
+// 4. El script en línea coincide con el hash de la CSP de nginx.conf y de public/_headers.
 const html = renderiza("inicio", "es");
 const enLinea = html.match(/<script>([^<]*)<\/script>/)?.[1] ?? "";
 const hash = createHash("sha256").update(enLinea).digest("base64");
 ok(readFileSync(new URL("../nginx.conf", import.meta.url), "utf8").includes(`'sha256-${hash}'`), `la CSP de nginx.conf no lleva el hash del script en línea (sha256-${hash})`);
+ok(readFileSync(new URL("../public/_headers", import.meta.url), "utf8").includes(`'sha256-${hash}'`), `la CSP de public/_headers no lleva el hash del script en línea (sha256-${hash})`);
 
 if (fallos) {
   console.error(`${fallos} comprobaciones fallan`);
