@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Yago Torres, proyectos en seis cuerdas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url("/_blob/d4c402878beec9bbcdf761c564318c93") format("woff2")}
+body{margin:0;background:#ffd60a}a{color:inherit}a:hover{color:#7a1500}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.rot{transition:transform .22s cubic-bezier(.2,.8,.2,1)}.fila:hover .rot{transform:translateX(18px)}.tr i{transition:transform .16s}.tr:hover i,.tr:focus-visible i{transform:scale(1.7)}@media (max-width:760px){.tr,.eti{display:none !important}.hit{display:block !important}}@media (prefers-reduced-motion:reduce){.rot,.caj,.tr i{transition:none !important}}
+</style>
+</helmet>
+<div style="background: #ffd60a; color: #111111; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.45; min-height: 960px; box-sizing: border-box; padding: 16px 0 56px; overflow-x: hidden">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; padding: 0 32px; font-size: 17px">
+<a href="Plano.dc.html" style="font-weight: 800; text-decoration: none; padding: 11px 0">Yago Torres</a>
+<h1 style="margin: 0; flex: 1 1 200px; font-size: 17px; font-weight: 400">Proyectos</h1>
+<button onClick="{{suena}}" aria-pressed="{{son}}" style="min-height: 44px; font-weight: 700">{{sonT}}</button>
+<a href="#" lang="en" style="padding: 11px 0; text-decoration: none; font-weight: 700">EN</a>
+</header>
+<div style="padding-top: 34px">
+<sc-for list="{{filas}}" as="f" hint-placeholder-count="6"><section style="position: relative">
+<div style="position: relative; height: 128px">
+<button class="fila" onClick="{{f.abre}}" onPointerEnter="{{f.toca}}" aria-expanded="{{f.on}}" style="display: block; width: 100%; height: 128px; position: absolute; left: 0; top: 0">
+<svg aria-hidden="true" viewBox="0 0 1000 128" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 100%; height: 128px; overflow: visible"><path ref="{{f.ref}}" d="M0 112 L1000 112" fill="none" stroke="#111111" stroke-width="{{f.g}}" vector-effect="non-scaling-stroke"></path></svg>
+<span class="rot" style="display: block; position: relative; padding-left: 32px; font-size: clamp(50px, 7.4vw, 96px); font-weight: 800; line-height: 1; padding-top: calc(105px - .837em); letter-spacing: -0.055em">{{f.n}}</span>
+</button>
+<sc-for list="{{f.trastes}}" as="x" hint-placeholder-count="5"><button class="tr" onPointerEnter="{{x.toca}}" onFocus="{{x.toca}}" onClick="{{x.toca}}" aria-label="{{x.aria}}" style="position: absolute; left: {{x.x}}; top: 90px; width: 44px; height: 44px; margin-left: -22px; display: flex; align-items: center; justify-content: center"><i style="display: block; width: 18px; height: 18px; border-radius: 50%; background: {{x.color}}; border: 3px solid #111111; box-sizing: border-box"></i></button></sc-for>
+<p class="eti" aria-live="polite" style="position: absolute; left: {{f.ex}}; top: 26px; margin: 0; width: 290px; transform: translateX({{f.et}}); pointer-events: none; line-height: 1.25; opacity: {{f.eo}}"><b style="display: block; font-weight: 800">{{f.ef}}</b>{{f.eq}}</p>
+</div>
+<div class="caj" style="display: grid; grid-template-rows: {{f.alto}}; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1)"><div style="overflow: hidden; min-height: 0; visibility: {{f.vis}}">
+<div style="padding: 38px 32px 64px; display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: flex-start">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px"><p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; max-width: 26ch">{{f.que}}</p><div><h2 style="margin: 0; font-size: 18px; font-weight: 800">Mi parte</h2><p style="margin: 4px 0 0; max-width: 46ch">{{f.yo}}</p></div><div><h2 style="margin: 0; font-size: 18px; font-weight: 800">Con qué</h2><p style="margin: 4px 0 0; max-width: 46ch">{{f.con}}</p></div><div class="hit" style="display: none"><h2 style="margin: 0; font-size: 18px; font-weight: 800">Historia</h2><sc-for list="{{f.trastes}}" as="x" hint-placeholder-count="5"><p style="margin: 6px 0 0"><b>{{x.a}}</b> {{x.b}}</p></sc-for></div><a href="{{f.url}}" style="font-weight: 800; padding: 10px 0; align-self: flex-start">{{f.ver}}</a></div>
+<div style="flex: 1 1 460px; min-width: 0"><img src="{{f.img}}" alt="{{f.alt}}" style="display: {{f.hay}}; width: 100%"><p style="display: {{f.no}}; margin: 0; font-size: clamp(90px, 15vw, 190px); font-weight: 800; letter-spacing: -0.07em; line-height: .8">{{f.num}}</p><p style="margin: 14px 0 0">{{f.pie}}</p></div>
+</div></div></div>
+</section></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  state = { k: -1, son: false, f: 2, j: 3 };
+  constructor(p) {
+    super(p); const G = 'https://github.com/Yago-Torres/';
+    this.S = [
+      { n: 'Nogler', hz: 82.4, g: 10, que: 'Un juego de cartas multijugador inspirado en Balatro.', yo: 'Backend: amigos, salas, mensajes y parte de la partida por WebSockets.', con: 'Go, PostgreSQL, Redis y Socket.IO, con el servidor en una Raspberry Pi 4.', num: '573', pie: 'commits en el backend, de febrero a mayo de 2025. Proyecto de equipo en la universidad.', url: 'https://github.com/UNIZAR-30226-2025-04/Backend', ver: 'Ver el código', T: [['14 feb 2025', 'Primer commit'], ['5 mar', 'Despliegue automático a la Raspberry Pi'], ['8 mar', 'Salas de juego'], ['27 mar', 'La partida pasa a Redis'], ['11 may', 'Última versión del backend']] },
+      { n: 'yagotg.dev', hz: 110, g: 8.4, que: 'Esta web, y todas las que fue antes.', yo: 'Todo: diseño, código y despliegue.', con: 'TypeScript, Vite y three.js.', num: '18', pie: 'de los 21 primeros commits, el mismo día: el 26 de septiembre de 2026.', url: G + 'Yago_personal_page', ver: 'Ver el código', T: [['26 sep 2026', 'Un aparato amarillo'], ['26 sep', 'Un diorama en 3D'], ['26 sep', 'El currículum como parte del tiempo'], ['26 sep', 'Una azotea con piano y guitarras'], ['26 dic', 'Empieza esta versión']] },
+      { n: 'Tom', hz: 146.8, g: 6.8, que: 'Mi día en una app: hábitos, entreno, salud, tareas y gastos.', yo: 'Todo. La uso a diario.', con: 'FastAPI, SwiftUI, three.js y Tauri.', img: '/_blob/2f35148730c57d90d984c009e8bb7ff0', alt: 'Tom en escritorio', pie: '207 commits públicos en siete semanas. Web, iPhone, Windows y Linux.', url: G + 'todo', ver: 'Ver el código', T: [['28 oct 2026', 'Primera versión pública'], ['11 nov', 'App de iPhone con Siri y widget'], ['12 nov', 'Pantallas nativas en SwiftUI'], ['17 nov', 'Escritorio para Windows y Linux'], ['13 dic', 'Rediseño con un mundo de vóxeles']] },
+      { n: 'Gastos', hz: 196, g: 5, que: 'Cuánto queda hasta el próximo cobro, y a qué ritmo se va.', yo: 'Todo.', con: 'FastAPI y un bot de Telegram que lee tickets.', num: '14', pie: 'commits públicos, de octubre a diciembre de 2026.', url: G + 'gastos', ver: 'Ver el código', T: [['28 oct 2026', 'Primera versión pública'], ['2 nov', 'Lee capturas de la app del banco'], ['16 nov', 'Viajes, hucha y reglas'], ['22 nov', 'Freno a contraseñas a ciegas'], ['18 dic', 'La previsión cuenta lo invertido']] },
+      { n: 'CropStory', hz: 246.9, g: 3.2, que: 'Qué le pasó a una cosecha, con datos de la NASA y artículos científicos.', yo: 'Diseño, asistente de casos, línea temporal, comparador de rotaciones e informe en PDF.', con: 'Python y React, con NASA POWER, IMERG y OpenAlex.', img: '/_blob/65c7dc3a3b0257c40efbbddbece15a91', alt: 'Portada de CropStory', pie: '51 commits en dos días, entre tres personas. NASA Space Apps 2026.', url: 'https://cropstory.yagotg.dev', ver: 'Abrir la demo', T: [['14 nov 2026', 'Primera versión, muy limitada'], ['14 nov', 'Artículos verificados por DOI'], ['14 nov', 'Informe del caso en PDF'], ['15 nov', 'Compara con los diez años anteriores'], ['15 nov', 'Publicada']] },
+      { n: 'NoScroll', hz: 329.6, g: 1.8, que: 'Instagram sin Reels y YouTube sin Shorts, para iPhone.', yo: 'Todo.', con: 'Swift, compilado en GitHub Actions.', num: '1', pie: 'día, del primer commit a los controles en la pantalla de bloqueo.', url: G + 'NoScroll', ver: 'Ver el código', T: [['22 nov 2026', 'Sin Reels y sin Shorts'], ['22 nov', 'Dos webs en una sola app'], ['22 nov', 'Audio con la pantalla apagada'], ['22 nov', 'Controles en la pantalla de bloqueo']] }];
+    this.C = this.S.map((s, i) => ({ el: null, a: 0, t0: 0, x: .5, de: 0, ref: e => { this.C[i].el = e; } }));
+  }
+  componentDidMount() {
+    this.quieto = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    const paso = t => { this.C.forEach((c, i) => this.vibra(c, i, t)); this.raf = requestAnimationFrame(paso); };
+    this.raf = requestAnimationFrame(paso);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.ac) this.ac.close(); }
+  X(j, n) { return .47 + j * (.47 / Math.max(1, n - 1)); }
+  vibra(c, i, t) {
+    if (!c.el || !c.a) return; const s = (t - c.t0) / 1000, A = c.a * Math.exp(-s * 1.8); if (A < .25) { c.a = 0; c.el.setAttribute('d', 'M0 112 L1000 112'); return; }
+    let d = `M0 112 L${c.de * 1000} 112`; const w = (24 + i * 6) / Math.max(.35, 1 - c.de);
+    for (let j = 1; j <= 50; j++) { const u = j / 50; let y = 0; for (let n = 1; n <= 5; n++) y += Math.sin(n * Math.PI * c.x) * Math.sin(n * Math.PI * u) * Math.cos(s * w * n) * Math.exp(-s * n * .8) / (n * n); d += `L${(c.de + (1 - c.de) * u) * 1000} ${(112 + y * A).toFixed(2)}`; }
+    c.el.setAttribute('d', d);
+  }
+  pulsa(i, x, fz, de = 0, tr = 0) { const c = this.C[i], now = performance.now(); if (now - c.t0 < 110) return; c.x = Math.min(.92, Math.max(.08, x)); c.de = de; c.t0 = now; c.a = this.quieto && this.quieto.matches ? 0 : fz; if (this.state.son) this.nota(this.S[i].hz * Math.pow(2, tr / 12)); }
+  nota(hz) {
+    const A = this.ac; if (!A) return; const n = Math.round(A.sampleRate / hz), L = Math.round(A.sampleRate * 1.8), b = A.createBuffer(1, L, A.sampleRate), d = b.getChannelData(0);
+    for (let j = 0; j < n; j++) d[j] = Math.random() * 2 - 1; for (let j = n; j < L; j++) d[j] = .4975 * (d[j - n] + d[j - n + 1]);
+    const s = A.createBufferSource(), g = A.createGain(); s.buffer = b; g.gain.value = .2; s.connect(g); g.connect(A.destination); s.start();
+  }
+  renderVals() {
+    const { k, son, f, j } = this.state, ES = [0, 3, 5, 7, 10];
+    return { son, sonT: son ? 'Quitar sonido' : 'Activar sonido', suena: () => { if (!this.ac) this.ac = new (window.AudioContext || window.webkitAudioContext)(); this.ac.resume(); this.setState({ son: !son }); },
+      filas: this.S.map((s, i) => { const on = i === k, m = i === f ? s.T[j] || s.T[0] : s.T[0], ex = this.X(i === f ? j : 0, s.T.length); return { ...s, img: s.img || '/_blob/2f35148730c57d90d984c009e8bb7ff0', alt: s.alt || '', num: s.num || '', hay: s.img ? 'block' : 'none', no: s.img ? 'none' : 'block', ref: this.C[i].ref, on, alto: on ? '1fr' : '0fr', vis: on ? 'visible' : 'hidden',
+        ex: ex * 100 + '%', et: (ex > .8 ? -100 : ex > .6 ? -50 : 0) + '%', eo: i === f ? 1 : 0, ef: m[0], eq: m[1],
+        trastes: s.T.map((q, h) => ({ x: this.X(h, s.T.length) * 100 + '%', a: q[0], b: q[1], aria: s.n + ', ' + q[0] + ': ' + q[1], color: i === f && h === j ? '#111111' : '#ffd60a', toca: () => { this.pulsa(i, .5, 30, this.X(h, s.T.length), ES[h]); this.setState({ f: i, j: h }); } })),
+        toca: e => { const q = e.currentTarget.getBoundingClientRect(); this.pulsa(i, (e.clientX - q.left) / q.width || .3, 30); }, abre: () => { this.pulsa(i, .3, 40); this.setState({ k: on ? -1 : i }); } }; }) };
+  }
+}
+</script>
+</body>
+</html>

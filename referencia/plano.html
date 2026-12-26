@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yago Torres, plano</title><style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url("recursos/archivo.woff2") format("woff2")}
+body{margin:0;background:#f4f5f2}a{color:inherit}a:hover{text-decoration:underline}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.paso:hover{text-decoration:underline}@media (max-width:760px){.guia{display:none !important}.nom{top:190px !important}.pista{bottom:32px !important}.texto{top:auto !important;bottom:24px;width:auto !important;right:24px}}
+</style></head>
+<body><template id="tpl">
+<div ref="{{rodillo}}" onScroll="{{alRodar}}" onPointerMove="{{raton}}" style="height: 860px; overflow-y: auto; background: {{fondo}}; color: {{tinta}}; transition: background .5s, color .5s; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.45; position: relative">
+<div style="height: 4600px">
+<div style="position: sticky; top: 0; height: 860px; overflow: hidden">
+<h1 class="nom" ref="{{nombre}}" style="position: absolute; left: 32px; top: 74px; margin: 0; font-size: clamp(84px, 16.4vw, 210px); font-weight: 700; line-height: .82; letter-spacing: -0.06em">Yago<br>Torres</h1>
+<canvas ref="{{lienzo}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
+<header style="position: absolute; left: 32px; right: 32px; top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; font-size: 16px"><p style="margin: 0; padding: 11px 0">Ingeniero de software. Agentes de IA y DevOps.</p><nav style="display: flex; flex-wrap: wrap; gap: 0 18px; padding-left: 14px; margin-left: -14px; background: {{fondo}}; transition: background .5s"><button onClick="{{cambia}}" style="min-height: 44px; text-decoration: underline; text-underline-offset: 4px">{{otro}}</button><a href="cuerdas.html" style="text-decoration: none; padding: 11px 0">Proyectos</a><a href="#" style="text-decoration: none; padding: 11px 0">Contacto</a><a href="#" lang="en" style="text-decoration: none; padding: 11px 0">EN</a></nav></header>
+<div class="texto" ref="{{texto}}" aria-live="polite" style="position: absolute; left: 32px; top: 230px; width: 370px; opacity: 0">
+<h2 style="margin: 0; font-size: 62px; font-weight: 700; line-height: .92; letter-spacing: -0.045em">{{t}}</h2>
+<p style="margin: 18px 0 0; max-width: 33ch">{{d}}</p>
+</div>
+<nav class="guia" aria-label="Capas" style="position: absolute; left: 32px; bottom: 22px; display: flex; flex-direction: column; font-size: 16px">
+<sc-for list="{{pasos}}" as="p" hint-placeholder-count="5"><button class="paso" onClick="{{p.ir}}" aria-pressed="{{p.on}}" style="min-height: 44px; font-weight: {{p.peso}}">{{p.n}}</button></sc-for>
+</nav>
+<p ref="{{pista}}" class="pista" style="position: absolute; left: 32px; bottom: 262px; margin: 0; font-size: 16px">Baja para levantar el plano</p>
+</div>
+</div>
+</div>
+</template><div id="app"></div>
+<script src="recursos/react.production.min.js"></script><script src="recursos/react-dom.production.min.js"></script><script src="recursos/motor.js"></script>
+<script>
+class Component extends DCLogic {
+  state = { k: 0, c: -1, ciano: false };
+  constructor(p) {
+    super(p);
+    this.r = {}; this.mx = 0; this.my = 0; this.yw = 0; this.pt_ = 0; this.a = 0; this.alza = [0, 0, 0, 0]; this.sel = [0, 0, 0, 0]; this.hot = -1; this.px = -1; this.py = -1; this.t0 = 0; this.ci = 0; this.viaje = 0; this.dest = 0;
+    const s = n => e => { this.r[n] = e; };
+    this.refs_ = { rodillo: s('rod'), lienzo: s('cv'), nombre: s('nom'), texto: s('txt'), pista: s('pis') };
+    this.P = [
+      ['Planta', '', ''],
+      ['Entrada', 'Cloudflare Tunnel', 'Cada petición entra por un túnel. La Raspberry no abre ningún puerto a internet.'],
+      ['Servicios', 'Lo que corre', 'Pasa el ratón por cada bloque: la petición irá hasta él.'],
+      ['Sistema', 'Sistema', '[Docker, systemd, copias y avisos: lo rellena la auditoría de la Raspberry.]'],
+      ['Máquina', 'Raspberry Pi', 'Una placa de 85 por 56 milímetros, encendida en mi casa.']];
+    this.C = [['Tom', 'Hábitos, entreno, salud y tareas. FastAPI, sin base de datos.'], ['Gastos', 'Cuánto queda hasta el próximo cobro. FastAPI y un bot de Telegram.'], ['Comida', 'Menú semanal y precios de supermercados. FastAPI y SQLite.'], ['Limpiar', 'Los turnos de limpieza del piso. FastAPI.']];
+  }
+  componentDidMount() {
+    this.quieto = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    const paso = t => { this.pinta(t); this.raf = requestAnimationFrame(paso); };
+    this.raf = requestAnimationFrame(paso);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  avance() { const r = this.r.rod; return r ? r.scrollTop / Math.max(1, r.scrollHeight - r.clientHeight) : 0; }
+  alRodar = () => { const k = Math.min(4, Math.round(this.avance() * 4)); if (k !== this.state.k) this.setState({ k, c: -1 }); };
+  raton = e => { const q = this.r.cv.getBoundingClientRect(); this.px = (e.clientX - q.left) * this.r.cv.clientWidth / q.width; this.py = (e.clientY - q.top) * this.r.cv.clientHeight / q.height; this.mx = this.px / this.r.cv.clientWidth - .5; this.my = this.py / this.r.cv.clientHeight - .5; };
+  irA(k) { const r = this.r.rod; r.scrollTo({ top: k / 4 * (r.scrollHeight - r.clientHeight), behavior: this.quieto.matches ? 'auto' : 'smooth' }); }
+  pinta(t) {
+    const cv = this.r.cv; if (!cv || !cv.clientWidth) return; if (!this.t0) this.t0 = t;
+    const W = cv.clientWidth, H = cv.clientHeight, D = Math.min(2, window.devicePixelRatio || 1), Q = this.quieto.matches;
+    if (cv.width !== Math.round(W * D)) { cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
+    const g = cv.getContext('2d'); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round';
+    const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, f = Q ? 1 : .1, k = this.state.k, chico = W < 760;
+    this.a += (this.avance() * 4 - this.a) * (Q ? 1 : .14); const a = this.a, tl = sm(a / .62), ab = sm((a - .38) / .62), dib = Q ? 1 : Math.min(1, (t - this.t0) / 2300);
+    this.yw += ((Q ? 0 : this.mx * .42 * tl) - this.yw) * f; this.pt_ += ((Q ? 0 : this.my * .16 * tl) - this.pt_) * f; this.ci += ((this.state.ciano ? 1 : 0) - this.ci) * (Q ? 1 : .12);
+    const mez = (A, B) => { const c = A.map((v, i) => Math.round(v + (B[i] - v) * this.ci)); return `rgb(${c})`; };
+    const PA = mez([244, 245, 242], [16, 52, 148]), TI = mez([18, 44, 176], [226, 236, 255]), TA = (o) => { const c = [18, 44, 176].map((v, i) => Math.round(v + ([226, 236, 255][i] - v) * this.ci)); return `rgba(${c},${o})`; };
+    const th = Math.PI / 4 * tl + this.yw, ph = Math.PI / 2 - (Math.PI / 2 - .6155) * tl + this.pt_, c = Math.cos(th), s = Math.sin(th), sp = Math.sin(ph), cp = Math.cos(ph);
+    const S = (chico ? W / 16.5 : Math.min(W / 21, 63)) * (1 + (1 - tl) * .12), hu = i => sm(a - (4 - i));
+    const z1 = (1.25 + 1.8 * ab) + 3 * hu(1) * ab, z2 = z1 + .22 + (.05 + 1.7 * ab) + 2.6 * hu(2) * ab, z3 = z2 + 1.7 + (.1 + 2.9 * ab) + 5 * hu(3) * ab;
+    const foco = [3.4, 8.8, 5.4, 3.2, 1.6][Math.max(0, Math.min(4, Math.round(a)))] * tl; this.fy = this.fy == null ? foco : this.fy + (foco - this.fy) * f;
+    const ox = W * (chico ? .5 : .69), oy = H * (chico ? .56 : .53) + this.fy * S * cp;
+    const pt = (x, y, z) => { x -= 5; y -= 3.5; return [ox + (x * c - y * s) * S, oy + (x * s + y * c) * S * sp - z * S * cp]; };
+    // trazo que se dibuja solo: cada línea arranca según su sitio, como un plóter
+    let pluma = null; const an = (p, q) => { const r = Math.max(0, Math.min(1, (dib * 1.55 - (p[0] / W * .35 + p[1] / H * .2)) / 1)); return Math.max(0, Math.min(1, r * 1.25)); };
+    const li = (p, q, w, col) => { const u = dib >= 1 ? 1 : an(p, q); if (u <= 0) return; const e = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(e[0], e[1]); g.lineWidth = w || 1.1; g.strokeStyle = col || TI; g.stroke(); if (u < 1 && u > .1) pluma = e; };
+    const cara = (q, col, al) => { g.beginPath(); q.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.closePath(); g.globalAlpha = al; g.fillStyle = col; g.fill(); g.globalAlpha = 1; };
+    const vela = dib < 1 ? 0 : Math.max(0, tl * 1.02 - .02);
+    const caja = (x, y, z, w, d, h, o = {}) => {
+      const T = [pt(x, y, z + h), pt(x + w, y, z + h), pt(x + w, y + d, z + h), pt(x, y + d, z + h)], b = [pt(x, y, z), pt(x + w, y, z), pt(x + w, y + d, z), pt(x, y + d, z)], on = o.on || 0, lw = (o.w || 1.1) + on * .5;
+      cara([b[1], b[2], T[2], T[1]], PA, vela); cara([b[3], b[2], T[2], T[3]], PA, vela); cara(T, PA, vela); if (on > .01) { cara(T, TI, on); cara([b[1], b[2], T[2], T[1]], TI, on * .22); cara([b[3], b[2], T[2], T[3]], TI, on * .5); }
+      if (tl > .03) { li(b[1], b[2], lw); li(b[2], b[3], lw); li(b[1], T[1], lw); li(b[2], T[2], lw); li(b[3], T[3], lw);
+        if (o.raya) for (let j = 1; j < o.raya; j++) { const u = x + w * j / o.raya; li(pt(u, y + d, z + h * .08), pt(u, y + d, z + h * .92), .7, TA(.55 * tl)); } }
+      li(T[0], T[1], lw); li(T[1], T[2], lw); li(T[2], T[3], lw); li(T[3], T[0], lw); return T; };
+    const eje = (z, y) => { if (ab < .04) return; g.setLineDash([7, 4, 1.5, 4]); for (const [x, yy] of [[0, 7], [10, 7], [10, 0]]) li(pt(x, yy, z), pt(x, yy, y), .8, TA(.6 * ab)); g.setLineDash([]); };
+    const cota = (A, B, dx, dy, txt) => { const u = pt(...A), v = pt(...B), u2 = pt(A[0] + dx, A[1] + dy, A[2]), v2 = pt(B[0] + dx, B[1] + dy, B[2]); li(u, pt(A[0] + dx * 1.2, A[1] + dy * 1.2, A[2]), .7); li(v, pt(B[0] + dx * 1.2, B[1] + dy * 1.2, B[2]), .7); li(u2, v2, .9);
+      const L = Math.hypot(v2[0] - u2[0], v2[1] - u2[1]) || 1, ex = (v2[0] - u2[0]) / L, ey = (v2[1] - u2[1]) / L; for (const [p, m] of [[u2, 1], [v2, -1]]) { li(p, [p[0] + (ex * 9 - ey * 3.5) * m, p[1] + (ey * 9 + ex * 3.5) * m], .9); li(p, [p[0] + (ex * 9 + ey * 3.5) * m, p[1] + (ey * 9 - ex * 3.5) * m], .9); }
+      if (dib < .8) return; g.save(); g.translate((u2[0] + v2[0]) / 2, (u2[1] + v2[1]) / 2); let r = Math.atan2(ey, ex); if (r > Math.PI / 2 - .01) r -= Math.PI; if (r < -Math.PI / 2) r += Math.PI; g.rotate(r); g.font = '600 15px Archivo, Arial, sans-serif'; const w = g.measureText(txt).width + 14; g.fillStyle = PA; g.fillRect(-w / 2, -10, w, 20); g.fillStyle = TI; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 1); g.restore(); };
+    const nota = (z, h, l, n) => { if (ab < .3 || chico) return; const p = pt(10, 0, z + h / 2), x = Math.min(W - 30, p[0] + 46); g.globalAlpha = Math.min(1, (ab - .3) * 2); li(p, [x - 13, p[1]], .9); g.beginPath(); g.arc(x, p[1], 13, 0, 7); g.fillStyle = k === n ? TI : PA; g.fill(); g.strokeStyle = TI; g.lineWidth = 1.1; g.stroke(); g.fillStyle = k === n ? PA : TI; g.font = '700 14px Archivo, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, x, p[1] + 1); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.globalAlpha = 1; };
+    for (let i = 0; i < 4; i++) this.sel[i] += ((k === 4 - i ? 1 : 0) - this.sel[i]) * (Q ? 1 : .14);
+    const bajo = .35 + .65 * tl; g.globalAlpha = 1;
+    // D · máquina
+    caja(0, 0, 0, 10, 7, .2, { on: this.sel[0], w: 1.5 }); const inv = this.sel[0] > .5;
+    const TI0 = TI; caja(3, 2.6, .2, 1.8, 1.8, .16); caja(6, 2.4, .2, 1.3, 1.6, .12); for (let i = 0; i < 20; i++) caja(.75 + i * .3, .3, .2, .14, .14, .34); caja(1, 5.9, .2, 1, .9, .3); caja(3, 6.1, .2, .8, .8, .28); caja(4.6, 6.1, .2, .8, .8, .28);
+    caja(8.1, .45, .2, 2.1, 1.6, 1); caja(8.1, 2.65, .2, 2.1, 1.6, 1); caja(8.1, 4.85, .2, 2.1, 1.6, .9);
+    for (const [x, y] of [[.45, .95], [.45, 6.4], [7.4, .95], [7.4, 6.4]]) { const p = pt(x, y, .2); g.beginPath(); g.ellipse(p[0], p[1], .2 * S, .2 * S * sp, 0, 0, 7 * Math.max(.01, dib)); g.lineWidth = 1; g.strokeStyle = inv ? PA : TI; g.stroke(); }
+    if (tl < .5 || k === 4) { g.globalAlpha = k === 4 ? this.sel[0] : 1 - tl * 2; cota([0, 7, 0], [10, 7, 0], 0, 1.3, '85 mm'); cota([0, 0, 0], [0, 7, 0], -1.3, 0, '56 mm'); g.globalAlpha = 1; }
+    nota(0, .2, 'D', 4);
+    // C · sistema
+    eje(.2, z1); caja(0, 0, z1, 10, 7, .22, { on: this.sel[1], w: 1.3 }); if (tl > .1) { const cc = this.sel[1] > .5 ? PA : TA(.4 * tl); for (let i = 1; i < 10; i++) li(pt(i, 0, z1 + .22), pt(i, 7, z1 + .22), .6, cc); for (let i = 1; i < 7; i++) li(pt(0, i, z1 + .22), pt(10, i, z1 + .22), .6, cc); } nota(z1, .22, 'C', 3);
+    // B · servicios
+    eje(z1 + .22, z2); const zonas = []; const XY = [[.4, .5], [5.3, .5], [.4, 3.8], [5.3, 3.8]];
+    XY.forEach(([x, y], i) => { const on = this.hot === i ? 1 : this.hot < 0 ? this.sel[2] : 0; this.alza[i] += ((this.hot === i ? 1 : 0) - this.alza[i]) * (Q ? 1 : .16); const z = z2 + this.alza[i] * .9, T = caja(x, y, z, 4.3, 2.7, 1.7, { on, raya: 13, w: 1.3 });
+      if (dib > .75) { const o = T[0]; g.save(); g.globalAlpha = Math.min(1, (dib - .75) * 4); g.setTransform(D * (T[1][0] - o[0]) / 172, D * (T[1][1] - o[1]) / 172, D * (T[3][0] - o[0]) / 108, D * (T[3][1] - o[1]) / 108, D * o[0], D * o[1]); g.fillStyle = on > .5 ? PA : TI; g.font = '700 30px Archivo, Arial, sans-serif'; g.fillText(this.C[i][0], 13, 92); g.restore(); }
+      zonas.push([pt(x, y, z2 + 1.7), pt(x + 4.3, y, z2 + 1.7), pt(x + 4.3, y, z2), pt(x + 4.3, y + 2.7, z2), pt(x, y + 2.7, z2), pt(x, y + 2.7, z2 + 1.7)]); });
+    nota(z2, 1.7, 'B', 2);
+    let hot = -1; if (this.px >= 0 && k === 2) zonas.forEach((q, i) => { g.beginPath(); q.forEach((v, j) => j ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.closePath(); if (g.isPointInPath(this.px * D, this.py * D)) hot = i; });
+    if (hot !== this.hot) { this.hot = hot; this.viaje = 0; if (hot >= 0) this.dest = hot; this.setState({ c: hot }); }
+    // A · entrada
+    eje(z2 + 1.7, z3); const m = this.sel[3], ma = [[0, 0, 10, 1.1], [0, 1.1, 1.1, 4.8], [8.9, 1.1, 1.1, 4.8], [0, 5.9, 10, 1.1]]; for (const [x, y, w, d] of ma) { const T = [pt(x, y, z3 + .3), pt(x + w, y, z3 + .3), pt(x + w, y + d, z3 + .3), pt(x, y + d, z3 + .3)]; cara(T, PA, vela); }
+    cara([pt(1.1, 1.1, z3 + .3), pt(8.9, 1.1, z3 + .3), pt(8.9, 1.1, z3), pt(1.1, 1.1, z3)], PA, vela); cara([pt(1.1, 1.1, z3 + .3), pt(1.1, 5.9, z3 + .3), pt(1.1, 5.9, z3), pt(1.1, 1.1, z3)], PA, vela);
+    for (const F of [[pt(10, 0, z3), pt(10, 7, z3), pt(10, 7, z3 + .3), pt(10, 0, z3 + .3)], [pt(0, 7, z3), pt(10, 7, z3), pt(10, 7, z3 + .3), pt(0, 7, z3 + .3)]]) { cara(F, PA, vela); if (m > .01) cara(F, TI, m * .5); if (tl > .03) { li(F[0], F[1], 1.4); li(F[1], F[2], 1.4); li(F[0], F[3], 1.4); } }
+    if (m > .01) for (const [x, y, w, d] of ma) cara([pt(x, y, z3 + .3), pt(x + w, y, z3 + .3), pt(x + w, y + d, z3 + .3), pt(x, y + d, z3 + .3)], TI, m);
+    const R = (x, y, w, d, z) => { const q = [pt(x, y, z), pt(x + w, y, z), pt(x + w, y + d, z), pt(x, y + d, z)]; q.forEach((v, i) => li(v, q[(i + 1) % 4], 1.5)); }; R(0, 0, 10, 7, z3 + .3); R(1.1, 1.1, 7.8, 4.8, z3 + .3); nota(z3, .3, 'A', 1);
+    // la petición: entra por el túnel, llega a un servicio y vuelve
+    if (ab > .5) { if (!Q) this.viaje += .0075; if (this.viaje >= 1) { this.viaje = 0; if (this.hot < 0) this.dest = (this.dest + 1) % 4; } const [x, y] = XY[this.dest], X = x + 2.15, Y = y + 1.35, al = z2 + 1.7 + this.alza[this.dest] * .9, ruta = [[5, 3.5, z3 + 4], [5, 3.5, z3 - 1], [X, Y, z3 - 1], [X, Y, al]], larg = ruta.slice(1).map((q, i) => Math.hypot(...q.map((v, j) => v - ruta[i][j]))), tot = larg.reduce((A, B) => A + B, 0);
+      const en = u => { let d = u * tot; for (let i = 0; i < larg.length; i++) { if (d <= larg[i]) { const r = d / larg[i]; return pt(...ruta[i].map((v, j) => v + (ruta[i + 1][j] - v) * r)); } d -= larg[i]; } return pt(...ruta[3]); };
+      g.setLineDash([2, 6]); for (let i = 0; i < 3; i++) li(pt(...ruta[i]), pt(...ruta[i + 1]), 1.4, TA(.75)); g.setLineDash([]);
+      const v = Q ? .5 : this.viaje, u = v < .5 ? sm(v * 2) : 1 - sm(v * 2 - 1), ROJO = this.ci > .5 ? '#ffd23f' : '#ff4a1c'; for (let i = 7; i >= 0; i--) { const p = en(Math.max(0, Math.min(1, u + (v < .5 ? -1 : 1) * i * .014))); g.globalAlpha = 1 - i / 8; g.fillStyle = ROJO; const l = 9 - i * .7; g.fillRect(p[0] - l / 2, p[1] - l / 2, l, l); } g.globalAlpha = 1; }
+    if (pluma && dib < 1) { g.strokeStyle = '#ff4a1c'; g.lineWidth = 1; g.beginPath(); g.moveTo(pluma[0] - 13, pluma[1]); g.lineTo(pluma[0] + 13, pluma[1]); g.moveTo(pluma[0], pluma[1] - 13); g.lineTo(pluma[0], pluma[1] + 13); g.stroke(); }
+    const ini = Math.max(0, 1 - a * 1.9); if (this.r.nom) { this.r.nom.style.opacity = ini; this.r.nom.style.transform = `translateY(${-a * 50}px)`; } if (this.r.pis) this.r.pis.style.opacity = ini; if (this.r.txt) this.r.txt.style.opacity = Math.max(0, Math.min(1, (a - .55) * 3));
+  }
+  renderVals() {
+    const { k, c, ciano } = this.state, x = c >= 0 && k > 0 ? this.C[c] : [this.P[k][1], this.P[k][2]];
+    return { ...this.refs_, alRodar: this.alRodar, raton: this.raton, t: x[0], d: x[1], fondo: ciano ? '#103494' : '#f4f5f2', tinta: ciano ? '#eef3ff' : '#10131c', otro: ciano ? 'Ver en papel' : 'Ver en cianotipo', cambia: () => this.setState({ ciano: !ciano }),
+      pasos: this.P.map((q, i) => ({ n: q[0], on: i === k, peso: i === k ? 800 : 400, ir: () => this.irA(i) })) };
+  }
+}
+ReactDOM.createRoot(document.getElementById("app")).render(h(Component));
+</script></body></html>
