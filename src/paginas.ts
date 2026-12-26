@@ -125,12 +125,16 @@ ${fila(f.proyectos, `<a href="#proyectos">${t.proyectos.lista.length}</a>`)}
 const lamina = (i: number) => `P-${String(i + 1).padStart(2, "0")}`;
 
 function hoja(pr: Proyecto, i: number, t: Textos) {
-  const visual = pr.imagen
-    ? `<img src="${pr.imagen.src}" alt="${esc(pr.imagen.alt)}" width="${pr.imagen.ancho}" height="${pr.imagen.alto}" loading="lazy" decoding="async">`
-    : `<p class="hoja__cifra">${esc(pr.cifra ?? "")}</p>`;
+  const im = pr.imagen;
+  const alta = im && im.alto > im.ancho ? " hoja__foto--alta" : "";
+  const visual =
+    (im ? `<img class="hoja__foto${alta}" src="${im.src}" alt="${esc(im.alt)}" width="${im.ancho}" height="${im.alto}" loading="lazy" decoding="async">` : "") +
+    (pr.cifra ? `<p class="hoja__cifra">${esc(pr.cifra)}</p>` : "");
+  // la lámina grande coge la foto de aquí al señalar la fila
+  const foto = im ? ` data-foto="${im.src}" data-foto-ancho="${im.ancho}" data-foto-alto="${im.alto}"` : "";
   const externo = /^https?:/.test(pr.url) ? ` rel="noopener"` : "";
   const c = t.proyectos.cajetin;
-  return `<li class="hoja" data-hoja="${i}" data-lamina="${lamina(i)}" data-nombre="${esc(pr.nombre)}" data-fechas="${esc(pr.fechas)}" data-stack="${esc(pr.stack)}">
+  return `<li class="hoja" data-hoja="${i}" data-lamina="${lamina(i)}" data-nombre="${esc(pr.nombre)}" data-fechas="${esc(pr.fechas)}" data-stack="${esc(pr.stack)}"${foto}>
 <h3><button type="button" class="hoja__boton" aria-expanded="false" aria-controls="p-${i}">
 <span class="hoja__num">${lamina(i)}</span><span class="hoja__nombre">${esc(pr.nombre)}</span><span class="hoja__fechas">${esc(pr.fechas)}</span>
 </button></h3>
@@ -169,6 +173,7 @@ function proyectos(t: Textos, idioma: Idioma) {
 ${t.proyectos.lista.map((p, i) => hoja(p, i, t)).join("\n")}
 </ol>
 <div class="lamina solo-js" aria-hidden="true">
+<p class="lamina__foto"><img alt="" decoding="async" hidden></p>
 <p class="lamina__num"><span>${lamina(0)}</span></p>
 <dl class="cajetin" data-de="${esc(c.de)}" data-total="${String(n).padStart(2, "0")}"><div><dt>${esc(c.proyecto)}</dt><dd data-c="nombre"></dd></div><div><dt>${esc(c.lamina)}</dt><dd data-c="lamina"></dd></div><div><dt>${esc(c.fechas)}</dt><dd data-c="fechas"></dd></div><div><dt>${esc(c.con)}</dt><dd data-c="stack"></dd></div></dl>
 </div>

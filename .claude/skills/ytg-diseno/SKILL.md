@@ -67,11 +67,14 @@ El acento es para el punto de la petición, la lámina señalada, las cifras y l
   adelanta 8px y la raya de debajo se alarga.
 - A la derecha, pegada (sticky), la lámina: el número enorme en acento, que cambia con un
   deslizamiento vertical como un cartel de estación, y un cajetín con proyecto, lámina, fechas y
-  con qué.
-- Al pulsar se abre la ficha: qué es, mi parte, con qué, historia y enlace, y una cifra enorme o
-  una imagen real. Solo una abierta. Sin JavaScript se ven todas abiertas.
-- En móvil no hay lámina: la lista y la ficha, con el cajetín dentro.
-- Nada de capturas con datos inventados.
+  con qué. Si el proyecto tiene captura, sale encima del número con marco de papel y girada
+  ~1°, como una foto pegada; al cambiar de fila se endereza, se apaga y entra la siguiente.
+- Al pulsar se abre la ficha: qué es, mi parte, con qué, historia y enlace, la captura (si hay)
+  y la cifra enorme. Solo una abierta. Sin JavaScript se ven todas abiertas.
+- En móvil no hay lámina: la lista y la ficha, con el cajetín y la captura dentro.
+- Capturas (`public/img/`, webp): solo las que ya están publicadas en el repo del proyecto
+  (Tom, Gastos, Comida), la demo de CropStory y la propia web. La de Tom lleva datos inventados
+  y lo dice en el `alt`; Yago lo aprobó el 26/12. Nogler y NoScroll no tienen: van sin foto.
 
 ## Voz
 Castellano (e inglés en `/en`), primera persona, frases cortas y sin humo. Sin emoji ni signos

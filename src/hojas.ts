@@ -4,7 +4,8 @@
  * La lista lleva una lámina por proyecto (P-01, P-02…, por orden de inicio). Al
  * señalar una fila, la lámina grande de la derecha cambia de número con un
  * deslizamiento vertical y el cajetín se rellena con sus datos. Al pulsarla se
- * abre su ficha debajo; solo hay una abierta a la vez.
+ * abre su ficha debajo; solo hay una abierta a la vez. Si el proyecto tiene captura,
+ * la lámina la enseña encima del número, un poco girada, como una foto pegada.
  *
  * Sin JavaScript todas las fichas se ven abiertas y la lámina grande no existe.
  */
@@ -19,6 +20,7 @@ export function montaHojas(raiz: HTMLElement) {
   const hojas = [...raiz.querySelectorAll<HTMLElement>(".hoja")];
   const num = raiz.querySelector<HTMLElement>(".lamina__num span");
   const caj = raiz.querySelector<HTMLElement>(".lamina .cajetin");
+  const foto = raiz.querySelector<HTMLImageElement>(".lamina__foto img");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   let actual = -1;
   let espera = 0;
@@ -36,7 +38,22 @@ export function montaHojas(raiz: HTMLElement) {
     pon("stack", h.stack ?? "");
   };
 
-  /** Señala una lámina: número grande y cajetín. */
+  const ponFoto = (i: number) => {
+    if (!foto) return;
+    const d = hojas[i]!.dataset;
+    foto.classList.remove("fuera");
+    if (!d.foto) {
+      foto.hidden = true;
+      return;
+    }
+    foto.width = Number(d.fotoAncho);
+    foto.height = Number(d.fotoAlto);
+    foto.src = d.foto;
+    foto.style.setProperty("--giro", `${i % 2 ? 1.4 : -1.2}deg`);
+    foto.hidden = false;
+  };
+
+  /** Señala una lámina: número grande, foto y cajetín. */
   const muestra = (i: number) => {
     if (i === actual || !num) return;
     const baja = i > actual;
@@ -47,14 +64,17 @@ export function montaHojas(raiz: HTMLElement) {
     const texto = hojas[i]!.dataset.lamina ?? "";
     if (primera || quieto.matches) {
       num.textContent = texto;
+      ponFoto(i);
       return;
     }
     clearTimeout(espera);
+    foto?.classList.add("fuera");
     // sale hacia un lado y entra por el otro, como un cartel de estación
     num.style.transform = `translate3d(0, ${baja ? -45 : 45}%, 0)`;
     num.style.opacity = "0";
     espera = window.setTimeout(() => {
       num.textContent = texto;
+      ponFoto(i);
       num.style.transition = "none";
       num.style.transform = `translate3d(0, ${baja ? 45 : -45}%, 0)`;
       void num.offsetWidth;
@@ -83,4 +103,11 @@ export function montaHojas(raiz: HTMLElement) {
     });
   });
   if (hojas.length) muestra(0);
+
+  // en escritorio, las capturas se bajan antes de pasar por encima, para que no lleguen tarde
+  if (foto && matchMedia("(min-width: 761px)").matches) {
+    addEventListener("load", () => {
+      for (const h of hojas) if (h.dataset.foto) new Image().src = h.dataset.foto;
+    }, { once: true });
+  }
 }

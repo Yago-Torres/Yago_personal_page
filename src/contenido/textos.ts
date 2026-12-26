@@ -25,8 +25,9 @@ export interface Proyecto {
   que: string;
   yo: string;
   con: string;
-  /** Cifra enorme cuando no hay imagen. */
+  /** Cifra enorme (va debajo de la imagen si hay las dos). */
   cifra?: string;
+  /** Captura real, ya publicada en su repo o hecha de la propia web. Sale en la ficha y en la lámina grande. */
   imagen?: { src: string; alt: string; ancho: number; alto: number };
   pie: string;
   ver: string;
@@ -131,6 +132,10 @@ export const ENLACES = {
 export const SERVICIOS_PLANO = ["tom", "gastos", "invest", "podcasts", "cropstory", "ficheros"] as const;
 
 const IMG_CROP = { src: "/img/cropstory.webp", ancho: 1200, alto: 717 };
+const IMG_YTG = { src: "/img/yagotg.webp", ancho: 1200, alto: 667 };
+const IMG_COMIDA = { src: "/img/comida.webp", ancho: 360, alto: 779 };
+const IMG_TOM = { src: "/img/tom.webp", ancho: 750, alto: 779 };
+const IMG_GASTOS = { src: "/img/gastos.webp", ancho: 360, alto: 779 };
 
 export const TEXTOS: Record<Idioma, Textos> = {
   es: {
@@ -228,6 +233,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "Todo: diseño, código y despliegue.",
           con: "TypeScript, Vite y canvas 2D, servida desde un contenedor.",
           cifra: "18",
+          imagen: { ...IMG_YTG, alt: "La portada de esta web, en cianotipo" },
           pie: "de sus 21 primeros commits, el mismo día: el 26 de septiembre de 2026.",
           ver: "Ver el código",
           hitos: [
@@ -247,6 +253,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "Todo: diseño, código y despliegue.",
           con: "FastAPI. Cada noche apuntaba los precios de Mercadona y Dia, y Claude escribía el menú a partir de lo que estaba barato.",
           cifra: "42",
+          imagen: { ...IMG_COMIDA, alt: "Lista de la compra comparando supermercados" },
           pie: "commits en tres semanas, del 26 de octubre al 16 de noviembre de 2026. Con su menú, la lista de una semana bajó de 37,31 € a 32,98 €.",
           ver: "Ver el código",
           hitos: [
@@ -266,6 +273,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "Todo: diseño, código y despliegue.",
           con: "FastAPI, SwiftUI, three.js y Tauri.",
           cifra: "208",
+          imagen: { ...IMG_TOM, alt: "Tom en el iPhone: Hoy y Hábitos, con datos inventados" },
           pie: "commits públicos desde el 28 de octubre de 2026. Web, iPhone, Windows y Linux.",
           ver: "Ver el código",
           hitos: [
@@ -285,6 +293,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "Todo: diseño, código y despliegue.",
           con: "FastAPI, con los gastos también por Telegram.",
           cifra: "14",
+          imagen: { ...IMG_GASTOS, alt: "Gastos: resumen del ciclo y gasto por categoría" },
           pie: "commits públicos, de octubre a diciembre de 2026.",
           ver: "Ver el código",
           hitos: [
@@ -535,6 +544,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "All of it: design, code and deployment.",
           con: "TypeScript, Vite and 2D canvas, served from a container.",
           cifra: "18",
+          imagen: { ...IMG_YTG, alt: "This site's home page, in cyanotype" },
           pie: "of its first 21 commits, on a single day: 26 September 2026.",
           ver: "See the code",
           hitos: [
@@ -554,6 +564,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "All of it: design, code and deployment.",
           con: "FastAPI. Every night it logged Mercadona and Dia prices, and Claude wrote the meal plan around what was cheap.",
           cifra: "42",
+          imagen: { ...IMG_COMIDA, alt: "Shopping list comparing supermarkets" },
           pie: "commits in three weeks, from 26 October to 16 November 2026. With its meal plan, a week's shopping list went from €37.31 to €32.98.",
           ver: "See the code",
           hitos: [
@@ -573,6 +584,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "All of it: design, code and deployment.",
           con: "FastAPI, SwiftUI, three.js and Tauri.",
           cifra: "208",
+          imagen: { ...IMG_TOM, alt: "Tom on the iPhone: Today and Habits, with made-up data" },
           pie: "public commits since 28 October 2026. Web, iPhone, Windows and Linux.",
           ver: "See the code",
           hitos: [
@@ -592,6 +604,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
           yo: "All of it: design, code and deployment.",
           con: "FastAPI, with expenses also logged through Telegram.",
           cifra: "14",
+          imagen: { ...IMG_GASTOS, alt: "Gastos: cycle summary and spending by category" },
           pie: "public commits, October to December 2026.",
           ver: "See the code",
           hitos: [
